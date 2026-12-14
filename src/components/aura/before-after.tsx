@@ -82,7 +82,7 @@ export function BeforeAfter({
     <div
       ref={frameRef}
       data-testid="before-after"
-      className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none sm:aspect-[16/10]"
+      className="relative aspect-[16/10] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => setDragging(false)}
