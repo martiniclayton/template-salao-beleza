@@ -34,7 +34,7 @@ export function Location() {
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-8 lg:col-span-5">
           <SectionHeading eyebrow="Localização" title="Onde estamos">
-            Atendimento com hora marcada em um endereço de fácil acesso, no coração de São Paulo.
+            Atendimento com hora marcada em um espaço de fácil acesso.
           </SectionHeading>
 
           <dl className="flex flex-col">

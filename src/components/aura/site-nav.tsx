@@ -87,7 +87,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               className="hidden h-10 px-5 sm:inline-flex"
               onClick={() => openBooking()}
             >
-              Agendar avaliação
+              Agendar horário
             </PillButton>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
                 openBooking();
               }}
             >
-              Agendar avaliação
+              Agendar horário
             </PillButton>
           </nav>
         ) : null}

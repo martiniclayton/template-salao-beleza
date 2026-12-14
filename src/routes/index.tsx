@@ -32,20 +32,20 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const DESCRIPTION = `Medicina estética com avaliação individualizada, protocolos faciais e corporais e acompanhamento próximo. Agende sua avaliação na ${CLINIC.name}.`;
+const DESCRIPTION = `Studio especializado em sobrancelhas, cílios, lábios e cuidados com a pele. Agende seu horário na ${CLINIC.name}.`;
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { categoria?: TreatmentCategory } => {
     const value = search["categoria"];
-    return value === "facial" || value === "corporal" ? { categoria: value } : {};
+    return value === "sobrancelhas-cilios" || value === "labios-pele" ? { categoria: value } : {};
   },
   head: () => ({
     meta: [
-      { title: `${CLINIC.name} — Naturalidade, cuidado e precisão em cada detalhe` },
+      { title: `${CLINIC.name} — Beleza natural com leveza e precisão` },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: `${CLINIC.name} — Naturalidade, cuidado e precisão` },
+      { property: "og:title", content: `${CLINIC.name} — Beleza natural com leveza e precisão` },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,7 +98,7 @@ function BookButton({
       {...(style ? { style } : {})}
       onClick={() => openBooking()}
     >
-      Agendar avaliação
+      Agendar horário
     </PillButton>
   );
 }
@@ -108,9 +108,9 @@ function Hero() {
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
         <HeroVideo
-          src="/media/clinica-aura-hero.mp4"
-          poster="/media/clinica-aura-hero-poster.jpg"
-          label="Paciente recebendo procedimento facial em clínica de estética."
+          src="/media/hero.mp4"
+          poster="/media/hero-poster.jpg"
+          label="Studio especializado em sobrancelhas, cílios, lábios e cuidados com a pele."
           className="hero-zoom object-[64%_42%]"
         />
         <div aria-hidden="true" className="bg-scrim-hero absolute inset-0 -z-10" />
@@ -120,10 +120,10 @@ function Hero() {
             className="type-eyebrow hero-rise text-primary-foreground/85"
             style={revealDelay(150)}
           >
-            {CLINIC.name}
+            SOBRANCELHAS · CÍLIOS · LÁBIOS · PELE
           </span>
           <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
-            Naturalidade, cuidado e precisão em cada detalhe
+            Realce sua beleza natural com leveza e precisão.
           </h1>
           <BookButton className="hero-rise" style={revealDelay(450)} />
           <span
@@ -140,7 +140,7 @@ function Hero() {
 
 function ProceduresStrip() {
   return (
-    <section aria-label="Tratamentos e procedimentos da clínica" className="border-b border-border">
+    <section aria-label="Serviços do studio" className="border-b border-border">
       <Marquee
         label="faixa de procedimentos"
         durationSeconds={48}
@@ -170,24 +170,23 @@ function Results() {
     <section id="resultados" className="scroll-mt-24 py-16 md:py-24">
       <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <SectionHeading
-          eyebrow="Antes e Depois"
-          title="Cada resultado começa com uma avaliação."
+          eyebrow="ANTES E DEPOIS"
+          title="Cada resultado começa com um olhar atento aos seus traços."
           className="reveal lg:col-span-5"
         >
-          Naturalidade e harmonia começam com uma avaliação individualizada, respeitando seus traços
-          e objetivos. Arraste a alça central para comparar o antes e o depois.
+          Naturalidade e harmonia começam com uma análise individualizada do seu rosto, olhar e expressão. Arraste a alça central para comparar o antes e o depois.
         </SectionHeading>
 
         <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(120)}>
           <BeforeAfter
-            beforeSrc="/media/resultado-antes.jpg"
-            afterSrc="/media/resultado-depois.jpg"
-            beforeAlt="Antes do protocolo de cuidado facial individualizado"
-            afterAlt="Depois do protocolo de cuidado facial individualizado"
+            beforeSrc="/media/resultado-antes-novo.jpeg"
+            afterSrc="/media/resultado-depois-novo.jpeg"
+            beforeAlt="Antes do realce de sobrancelhas e cílios"
+            afterAlt="Depois do realce de sobrancelhas e cílios"
+            aspectRatio="video"
           />
           <p className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
-            Comparação ilustrativa de revitalização facial. Cada caso é avaliado individualmente e
-            os resultados variam de pessoa para pessoa.
+            Comparação ilustrativa de realce de sobrancelhas e cílios. Cada atendimento é adaptado ao seu rosto e os resultados variam de pessoa para pessoa.
           </p>
         </div>
       </div>
@@ -208,8 +207,7 @@ function Gallery() {
           title="Resultados reais"
           className="reveal mb-10 md:mb-14"
         >
-          Registros de procedimentos realizados na clínica, sempre com naturalidade e respeito aos
-          traços de cada paciente. Arraste para o lado para ver mais.
+          Registros de procedimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
         </SectionHeading>
       </div>
       <div className="reveal-group">
@@ -252,12 +250,11 @@ function HowItWorks() {
     <section id="clinica" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
       <div className={CONTAINER}>
         <SectionHeading
-          eyebrow="Como Funciona"
-          title="Do primeiro contato ao cuidado contínuo"
+          eyebrow="COMO FUNCIONA"
+          title="Do primeiro contato ao resultado final"
           className="reveal"
         >
-          Cada etapa da sua jornada é conduzida com clareza, acolhimento e tempo dedicado para ouvir
-          você sem pressa.
+          Um processo simples, claro e acolhedor em cada etapa do seu atendimento.
         </SectionHeading>
 
         <ol className="mt-10 grid md:mt-14 md:grid-cols-3 md:gap-10">
@@ -292,8 +289,7 @@ function QuoteBanner() {
           <ParallaxImage src="/media/banner-pele-natural.jpg" width={1920} height={1280} />
           <div aria-hidden="true" className="bg-scrim-strong absolute inset-0 -z-10" />
           <blockquote className="type-statement max-w-3xl text-center text-primary-foreground">
-            Quando o cuidado é verdadeiro, o resultado não chama atenção para a técnica — ilumina
-            você.
+            Quando o cuidado é bem feito, o resultado não pesa — ele ilumina quem você já é.
           </blockquote>
         </figure>
       </div>
@@ -306,8 +302,8 @@ function Faq() {
     <section id="faq" className="scroll-mt-24 py-16 md:py-24">
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
-          <SectionHeading eyebrow="Dúvidas Frequentes" title="Perguntas e respostas">
-            Reunimos as informações essenciais para você chegar com tranquilidade à sua avaliação.
+          <SectionHeading eyebrow="DÚVIDAS FREQUENTES" title="Perguntas e respostas">
+            Informações essenciais para você chegar tranquila ao seu horário.
           </SectionHeading>
           <BookButton />
         </div>
@@ -342,9 +338,9 @@ function FinalCta() {
         <div className="reveal relative isolate flex min-h-[380px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-6 py-16 text-center sm:min-h-[460px] sm:px-12">
           <ParallaxImage src="/media/banner-avaliacao.jpg" width={1920} height={1280} />
           <div aria-hidden="true" className="bg-scrim-soft absolute inset-0 -z-10" />
-          <span className="type-eyebrow text-primary-foreground/80">Avaliação Individualizada</span>
+          <span className="type-eyebrow text-primary-foreground/80">AGENDE SEU HORÁRIO</span>
           <h2 className="type-headline max-w-2xl text-primary-foreground">
-            Pronta para cuidar da sua pele com naturalidade?
+            Pronta para realçar sua beleza com naturalidade?
           </h2>
           <BookButton className="mt-2" />
           <span className="type-small text-primary-foreground/85">{CLINIC.avaliacaoTexto}</span>

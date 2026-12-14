@@ -5,16 +5,16 @@ import { CONTAINER, SectionHeading } from "./section-heading";
 export function Technologies() {
   return (
     <section
-      aria-label="Tecnologias da clínica"
+      aria-label="Técnicas e cuidado"
       className="border-y border-border bg-card py-16 md:py-24"
     >
       <div className={CONTAINER}>
         <SectionHeading
-          eyebrow="Tecnologias"
-          title="Equipamentos para protocolos personalizados"
+          eyebrow="TÉCNICAS E CUIDADO"
+          title="Precisão e ativos pensados para cada detalhe"
           className="reveal"
         >
-          Uma seleção de tecnologias utilizada como apoio à avaliação e ao planejamento clínico.
+          Técnicas atualizadas, pigmentos e produtos selecionados para entregar acabamento natural, segurança e durabilidade.
         </SectionHeading>
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
@@ -33,8 +33,6 @@ export function Technologies() {
           ))}
         </ul>
 
-        {/* TROCAR: os nomes e descrições acima são exemplos. Substitua pelos
-            equipamentos reais da clínica antes da publicação. */}
       </div>
     </section>
   );

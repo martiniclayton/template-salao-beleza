@@ -56,7 +56,7 @@ export function GoogleReviews() {
           <Stars className="[&>svg]:size-5" />
           <span className="type-small flex items-center gap-2 text-muted-foreground">
             <GoogleMark className="size-4 shrink-0" />
-            {CLINIC.googleReviews.count} avaliações no Google
+            Avaliações no Google
           </span>
         </div>
       </div>

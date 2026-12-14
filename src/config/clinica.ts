@@ -1,7 +1,7 @@
 const whatsappNumber = "5511999990000";
-const instagramUser = "clinicaaura";
+const instagramUser = "studio";
 
-export type TreatmentCategory = "facial" | "corporal";
+export type TreatmentCategory = "sobrancelhas-cilios" | "labios-pele";
 
 export type Treatment = {
   slug: string;
@@ -32,50 +32,50 @@ export type Treatment = {
 };
 
 export const CLINIC = {
-  name: "Clínica Aura",
+  name: "STUDIO AURA",
   phone: "(11) 99999-0000",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappNumber,
-  email: "contato@clinicaaura.com.br",
+  email: "contato@studioaura.com.br",
   instagramUser,
   instagramUrl: `https://www.instagram.com/${instagramUser}/`,
   hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura+S%C3%A3o+Paulo",
+    "https://www.google.com/maps/search/?api=1&query=Studio+Aura",
   avaliacaoGratuita: true,
-  avaliacaoTexto: "Avaliação gratuita e sem compromisso",
+  avaliacaoTexto: "Avaliação e visagismo sem compromisso",
   mostrarPrecos: true,
-  parcelamento: "Parcele em até 10x no cartão",
+  parcelamento: "Parcele conforme condições do studio",
   googleReviews: {
     rating: "5,0",
     stars: 5,
     count: 128,
   },
   technologies: [
-    { name: "Ultraformer MPT", description: "Ultrassom microfocado para sustentação tecidual." },
-    { name: "Lavieen", description: "Tecnologia de laser para cuidado da qualidade da pele." },
-    { name: "Fotona", description: "Sistema versátil para protocolos faciais personalizados." },
-    { name: "MD Codes", description: "Abordagem de harmonização baseada em pontos anatômicos." },
+    { name: "Nanofios & Visagismo", description: "Traços delicados e simetria respeitando a estrutura natural do seu rosto." },
+    { name: "Lash Lifting & Duo Lash", description: "Curvatura e volume na medida certa, valorizando os cílios com leveza." },
+    { name: "Blush Lips", description: "Cor translúcida e uniforme com acabamento suave para o dia a dia." },
+    { name: "Cuidados com a Pele", description: "Hidratação, renovação e viço para preparar e valorizar a pele." },
   ],
 } as const;
 
 // ---------------------------------------------------------------------------
 // TROCAR: preços, tecnologias, protocolos e condições comerciais são exemplos
-// substituíveis pela clínica. Revise antes de publicar.
+// substituíveis pelo studio. Revise antes de publicar.
 // ---------------------------------------------------------------------------
 export const TREATMENT_DATA: readonly Treatment[] = [
   {
-    slug: "bioestimuladores-de-colageno",
-    title: "Bioestimuladores de Colágeno",
-    category: "facial",
+    slug: "design-de-sobrancelhas",
+    title: "Design de Sobrancelhas",
+    category: "sobrancelhas-cilios",
     description:
-      "Estímulo gradual da firmeza e elasticidade cutânea, promovendo sustentação e viço de forma progressiva.",
-    image: "/media/tratamento-bioestimuladores-colageno.jpg",
-    imageAlt: "Médica marcando pontos de aplicação no rosto de uma paciente",
-    shortPhrase: "Firmeza progressiva e naturalidade, com um plano pensado para sua pele.",
+      "Mapeamento e alinhamento com pinça, linha ou navalha para valorizar a expressão natural do rosto sem afinar em excesso.",
+    image: "/media/design-sobrancelhas.jpeg",
+    imageAlt: "Design e alinhamento natural das sobrancelhas",
+    shortPhrase: "Design personalizado, fios alinhados e harmonia respeitando o formato do seu rosto.",
     whatIs: [
-      "Os bioestimuladores de colágeno são substâncias aplicadas em pontos definidos após avaliação clínica. O objetivo é estimular os processos naturais da pele e favorecer melhora gradual de firmeza e qualidade.",
-      "O protocolo é individualizado. A indicação, a quantidade e o planejamento dependem da avaliação de pele, da profundidade das alterações e dos objetivos do paciente.",
+      "O design de sobrancelhas combina mapeamento, alinhamento e retirada precisa dos fios.",
+      "A técnica é ajustada ao formato do rosto, à densidade das sobrancelhas e ao efeito desejado.",
     ],
     indications: [
       "Perda gradual de firmeza e elasticidade",
@@ -85,7 +85,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     contraindications: [
       "Gestação e amamentação devem ser avaliadas individualmente",
       "Infecções ativas ou alterações de pele no local",
-      "Algumas condições clínicas exigem avaliação prévia",
+      "Algumas condições exigem orientação prévia",
     ],
     steps: [
       { title: "Avaliação", description: "Análise da pele, do contorno e dos objetivos." },
@@ -109,11 +109,11 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     careAfter: [
       "Evite pressão intensa e calor excessivo no primeiro dia.",
       "Use protetor solar e siga a rotina indicada.",
-      "Procure a clínica diante de qualquer sinal incomum.",
+      "Procure o studio diante de qualquer sinal incomum.",
     ],
     technology: "Bioestimulador de colágeno",
     protocol: "Protocolo Aura Glow",
-    price: "R$ 1.800 – R$ 4.500",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "Quando os efeitos começam a aparecer?",
@@ -134,22 +134,22 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     comparison: {
       beforeSrc: "/media/resultado-antes.jpg",
       afterSrc: "/media/resultado-depois.jpg",
-      beforeAlt: "Imagem ilustrativa antes do cuidado facial",
-      afterAlt: "Imagem ilustrativa depois do cuidado facial",
+      beforeAlt: "Imagem ilustrativa antes do cuidado",
+      afterAlt: "Imagem ilustrativa depois do cuidado",
     },
   },
   {
-    slug: "harmonizacao-sutil",
-    title: "Harmonização Sutil",
-    category: "facial",
+    slug: "nanofios",
+    title: "Nanofios",
+    category: "sobrancelhas-cilios",
     description:
-      "Equilíbrio de proporções e contorno facial com preenchimento estratégico e respeito absoluto aos traços naturais.",
-    image: "/media/tratamento-harmonizacao-sutil.jpg",
-    imageAlt: "Médica avaliando o contorno do rosto de uma paciente",
-    shortPhrase: "Equilíbrio, leveza e respeito aos seus traços naturais.",
+      "Técnica de micropigmentação com traços ultrafinos que imitam os fios naturais, preenchendo falhas com suavidade e sem efeito chapado.",
+    image: "/media/nanofios.jpeg",
+    imageAlt: "Sobrancelhas preenchidas com técnica de nanofios",
+    shortPhrase: "Traços ultrafinos e preenchimento suave para sobrancelhas naturalíssimas.",
     whatIs: [
-      "A harmonização sutil é uma abordagem personalizada para equilibrar proporções e contornos do rosto. A indicação depende da anatomia, da pele e dos objetivos de cada pessoa.",
-      "O foco é preservar expressões e características individuais, evitando mudanças bruscas. O plano pode combinar técnicas e áreas de forma criteriosa.",
+      "Os nanofios são desenhados para acompanhar a direção dos fios naturais e reconstruir áreas com falhas.",
+      "A escolha de cor, espessura e definição é feita após análise individual das sobrancelhas.",
     ],
     indications: [
       "Desejo de equilíbrio entre regiões do rosto",
@@ -181,7 +181,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
     technology: "MD Codes",
     protocol: "Protocolo Aura Equilíbrio",
-    price: "A partir de R$ 990",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "A harmonização deixa o rosto artificial?",
@@ -201,17 +201,17 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
   },
   {
-    slug: "toxina-botulinica",
-    title: "Toxina Botulínica",
-    category: "facial",
+    slug: "lash-lifting",
+    title: "Lash Lifting",
+    category: "sobrancelhas-cilios",
     description:
-      "Suavização de linhas dinâmicas de expressão preservando a leveza do olhar e a naturalidade dos movimentos.",
-    image: "/media/tratamento-toxina-botulinica.jpg",
-    imageAlt: "Avaliação das linhas de expressão na testa de uma paciente",
-    shortPhrase: "Expressão leve e natural, com precisão em cada ponto.",
+      "Curvatura, alinhamento e tratamento nutritivo dos cílios naturais desde a raiz, entregando olhar aberto e definido por várias semanas.",
+    image: "/media/lash-lifting.jpeg",
+    imageAlt: "Cílios naturais curvados com lash lifting",
+    shortPhrase: "Cílios naturais curvados desde a raiz para um olhar mais aberto.",
     whatIs: [
-      "A toxina botulínica é aplicada em pontos específicos para suavizar linhas de expressão relacionadas ao movimento muscular. A indicação é feita após avaliação clínica.",
-      "O planejamento considera a força muscular, a anatomia e o efeito desejado, buscando preservar a naturalidade dos movimentos.",
+      "O Lash Lifting realça a curvatura dos cílios naturais com técnica segura e resultado duradouro.",
+      "O serviço inclui alinhamento dos fios e cuidados que valorizam o olhar sem alongamentos artificiais.",
     ],
     indications: [
       "Linhas de expressão na testa ou região dos olhos",
@@ -232,7 +232,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     sessions: "1 sessão",
     duration: "30 min por sessão",
     careBefore: [
-      "Informe medicamentos e condições clínicas.",
+      "Informe medicamentos e condições de saúde relevantes.",
       "Evite álcool e atividade física intensa no dia anterior.",
       "Chegue com a pele limpa na região tratada.",
     ],
@@ -243,7 +243,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
     technology: "Toxina botulínica",
     protocol: "Protocolo Aura Expressão",
-    price: "A partir de R$ 1.200",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "Quando o efeito aparece?",
@@ -263,17 +263,17 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
   },
   {
-    slug: "bioestimulacao-corporal",
-    title: "Bioestimulação Corporal",
-    category: "corporal",
+    slug: "duo-lash",
+    title: "Duo Lash",
+    category: "sobrancelhas-cilios",
     description:
-      "Protocolos voltados à firmeza e melhora da qualidade dérmica em áreas como abdômen, braços e glúteos.",
-    image: "/media/tratamento-bioestimulacao-corporal.jpg",
-    imageAlt: "Profissional avaliando a pele do braço de uma paciente",
-    shortPhrase: "Qualidade da pele e firmeza, com protocolo corporal individualizado.",
+      "Aplicação de fios leves e estratégicos para dar volume equilibrado, comprimento e definição ao olhar com conforto no dia a dia.",
+    image: "/media/duo-lash.jpeg",
+    imageAlt: "Olhar realçado com aplicação de Duo Lash",
+    shortPhrase: "Volume leve e estratégico para um olhar definido e natural.",
     whatIs: [
-      "A bioestimulação corporal utiliza técnicas e ativos indicados para apoiar a qualidade da pele em áreas selecionadas. O plano depende da região, da textura e do grau de alteração.",
-      "A avaliação define a frequência e o número de sessões. O objetivo é uma melhora progressiva, sem promessas de resultado uniforme.",
+      "O Duo Lash utiliza fios leves posicionados conforme o formato dos olhos e a densidade dos cílios naturais.",
+      "O resultado é personalizado para equilibrar volume, comprimento e conforto.",
     ],
     indications: [
       "Flacidez leve ou moderada em áreas selecionadas",
@@ -286,7 +286,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
       "Condicionantes clínicos devem ser informados na avaliação",
     ],
     steps: [
-      { title: "Avaliação", description: "Análise da pele e da área corporal." },
+      { title: "Análise", description: "Análise da saúde dos fios e do formato dos olhos." },
       { title: "Plano", description: "Escolha de técnica, ativos e frequência." },
       { title: "Sessões", description: "Aplicação conforme o protocolo definido." },
       { title: "Acompanhamento", description: "Reavaliação da resposta ao longo do plano." },
@@ -303,9 +303,9 @@ export const TREATMENT_DATA: readonly Treatment[] = [
       "Hidrate a pele conforme orientação.",
       "Use proteção solar em áreas expostas.",
     ],
-    technology: "Bioestimulador corporal",
+    technology: "Aplicação de fios leves",
     protocol: "Protocolo Aura Corpo",
-    price: "R$ 1.500 – R$ 3.800",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "Em quantas sessões vejo mudanças?",
@@ -325,17 +325,17 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
   },
   {
-    slug: "ultrassom-microfocado",
-    title: "Ultrassom Microfocado",
-    category: "corporal",
+    slug: "blush-lips",
+    title: "Blush Lips",
+    category: "labios-pele",
     description:
-      "Tecnologia não invasiva para sustentação tecidual, redução de flacidez localizada e definição de contorno.",
-    image: "/media/tratamento-ultrassom-microfocado.jpg",
-    imageAlt: "Equipamento de ultrassom microfocado ao lado da maca",
-    shortPhrase: "Sustentação tecidual com tecnologia não invasiva e planejamento cuidadoso.",
+      "Revitalização e pigmentação suave nos lábios para devolver cor saudável, melhorar o contorno e criar efeito corado natural.",
+    image: "/media/blush-lips.jpeg",
+    imageAlt: "Lábios com cor suave e natural",
+    shortPhrase: "Cor translúcida e contorno suave para lábios naturalmente iluminados.",
     whatIs: [
-      "O ultrassom microfocado direciona energia em profundidades específicas para apoiar a sustentação tecidual. É uma tecnologia não invasiva e a indicação depende da análise clínica.",
-      "O protocolo considera a área, a profundidade desejada e a qualidade da pele. Os efeitos evoluem de forma gradual.",
+      "O Blush Lips combina preparação, pigmentação suave e cuidado com o contorno dos lábios.",
+      "A tonalidade é escolhida para harmonizar com o tom de pele e o estilo da cliente.",
     ],
     indications: [
       "Flacidez localizada em regiões selecionadas",
@@ -367,7 +367,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
     technology: "Ultraformer MPT",
     protocol: "Protocolo Aura Lift",
-    price: "R$ 1.900 – R$ 4.200",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "O ultrassom microfocado é invasivo?",
@@ -386,30 +386,30 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     ],
   },
   {
-    slug: "revitalizacao-e-drenagem",
-    title: "Revitalização e Drenagem",
-    category: "corporal",
+    slug: "cuidados-com-a-pele",
+    title: "Cuidados com a Pele",
+    category: "labios-pele",
     description:
-      "Associação personalizada de drenagem clínica e ativos para reduzir retenção e uniformizar a textura da pele.",
-    image: "/media/tratamento-revitalizacao-drenagem.jpg",
-    imageAlt: "Mãos preparando ativos para a sessão de drenagem",
-    shortPhrase: "Cuidado leve, personalizado e atento às necessidades da pele.",
+      "Protocolos de limpeza, hidratação e revitalização facial para devolver viço, maciez, luminosidade e conforto à pele.",
+    image: "/media/pele-glow.jpeg",
+    imageAlt: "Pele revitalizada com acabamento luminoso",
+    shortPhrase:     "Cuidado leve, personalizado e atento às necessidades da pele.",
     whatIs: [
-      "A revitalização e drenagem combina técnicas manuais e ativos selecionados após avaliação. O objetivo é apoiar o bem-estar, a textura da pele e a sensação de leveza.",
-      "A frequência e os ativos são definidos individualmente. A abordagem não substitui avaliação médica quando houver condições específicas.",
+      "Os cuidados faciais são definidos pela textura da pele, pelas necessidades atuais e pelo resultado desejado.",
+      "Cada protocolo combina limpeza, hidratação e ativos para estimular conforto e luminosidade.",
     ],
     indications: [
       "Sensação de retenção ou peso em regiões selecionadas",
       "Pele com textura irregular ou pouco uniforme",
-      "Desejo de cuidado corporal com foco em bem-estar",
+      "Desejo de cuidado com a pele com foco em bem-estar",
     ],
     contraindications: [
       "Trombose, processos infecciosos ou inflamatórios ativos",
       "Gestação exige avaliação específica",
-      "Algumas condições circulatórias demandam liberação clínica",
+      "Algumas condições de saúde exigem orientação prévia",
     ],
     steps: [
-      { title: "Avaliação", description: "Conversa sobre objetivos e condições clínicas." },
+      { title: "Análise", description: "Conversa sobre objetivos e necessidades da pele." },
       { title: "Seleção", description: "Definição de ativos e técnicas adequadas." },
       { title: "Sessão", description: "Aplicação com ritmo e pressão personalizados." },
       { title: "Orientação", description: "Cuidados e frequência indicados pela equipe." },
@@ -424,16 +424,16 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     careAfter: [
       "Mantenha hidratação e siga a orientação de rotina.",
       "Evite esforço intenso logo após a sessão.",
-      "Comunique qualquer sintoma incomum à clínica.",
+      "Comunique qualquer sinal incomum ao studio.",
     ],
-    technology: "Drenagem clínica",
+    technology: "Hidratação e revitalização facial",
     protocol: "Protocolo Aura Fluxo",
-    price: "A partir de R$ 290",
+    price: "A partir de R$ [valor]",
     faqs: [
       {
         question: "A drenagem é indicada para todas as pessoas?",
         answer:
-          "Não. Algumas condições clínicas exigem avaliação ou contraindicam a técnica. Isso é verificado antes do atendimento.",
+          "Não. Algumas condições exigem orientação prévia ou impedem o procedimento. Isso é verificado antes do atendimento.",
       },
       {
         question: "Quantas sessões são recomendadas?",
@@ -450,15 +450,13 @@ export const TREATMENT_DATA: readonly Treatment[] = [
 ] as const;
 
 export const LOCATION = {
-  street: "Alameda Lorena, 1304 — Conjunto 82",
-  district: "Cerqueira César, São Paulo — SP",
-  zip: "CEP 01424-004",
-  fullAddress: "Alameda Lorena, 1304 — Conjunto 82, Cerqueira César, São Paulo — SP, CEP 01424-004",
-  mapsQuery: "Alameda Lorena, 1304 - Conjunto 82, Cerqueira César, São Paulo - SP, 01424-004",
+  street: "[preencher]",
+  district: "[preencher]",
+  zip: "[preencher]",
+  fullAddress: "[preencher]",
+  mapsQuery: "Studio Aura",
   hours: [
-    { days: "Segunda a sexta", time: "9h às 19h" },
-    { days: "Sábado", time: "9h às 13h" },
-    { days: "Domingo e feriados", time: "Fechado" },
+    { days: "[preencher]", time: "[preencher]" },
   ],
 } as const;
 

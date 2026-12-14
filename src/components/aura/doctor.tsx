@@ -18,7 +18,7 @@ export function Doctor() {
           <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-muted">
             <img
               src={DOCTOR.photo}
-              alt={`${DOCTOR.name} em seu consultório`}
+              alt={`${DOCTOR.name} no studio`}
               loading="lazy"
               width={1152}
               height={1440}
@@ -69,7 +69,7 @@ export function Doctor() {
 
           <div>
             <PillButton variant="glass" onClick={() => openBooking()}>
-              Agendar avaliação
+              Agendar horário
             </PillButton>
           </div>
         </div>

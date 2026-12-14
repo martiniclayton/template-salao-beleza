@@ -86,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: `${CLINIC.name} — Estética com naturalidade e precisão` },
       {
         name: "description",
-        content: `${CLINIC.name}: clínica de medicina estética com avaliação individualizada, protocolos faciais e corporais e acompanhamento próximo.`,
+        content: `${CLINIC.name}: studio especializado em sobrancelhas, cílios, lábios e cuidados com a pele.`,
       },
       { name: "author", content: CLINIC.name },
       { property: "og:title", content: CLINIC.name },
       {
         property: "og:description",
         content:
-          "Clínica de medicina estética com avaliação individualizada, protocolos faciais e corporais e acompanhamento próximo.",
+          "Studio especializado em sobrancelhas, cílios, lábios e cuidados com a pele.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

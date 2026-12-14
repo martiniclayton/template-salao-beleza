@@ -35,7 +35,7 @@ export type BookingRequest = {
 
 export function buildWhatsAppUrl(request: BookingRequest) {
   const lines = [
-    `Olá! Gostaria de agendar uma avaliação na ${CLINIC.name}.`,
+    `Olá! Gostaria de agendar um horário na ${CLINIC.name}.`,
     "",
     `Nome: ${request.name}`,
     `Telefone: ${request.phone}`,
@@ -128,12 +128,12 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           ) : (
             <>
               <DialogHeader className="gap-2 space-y-0 pr-8 text-left">
-                <span className={labelClass}>Avaliação individualizada</span>
+                <span className={labelClass}>Agendamento personalizado</span>
                 <DialogTitle className="text-2xl font-light tracking-tight sm:text-[1.75rem]">
-                  Agendar avaliação
+                  Agendar horário
                 </DialogTitle>
                 <DialogDescription className="type-small text-muted-foreground">
-                  Preencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.
+                  Preencha seus dados e continue pelo WhatsApp do studio para confirmar o horário.
                 </DialogDescription>
                 <p className="type-small mt-3 text-foreground">{CLINIC.avaliacaoTexto}</p>
               </DialogHeader>

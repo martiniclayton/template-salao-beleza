@@ -41,9 +41,8 @@ export function Testimonials() {
     >
       <div className={CONTAINER}>
         <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="Depoimentos de Pacientes" title="O que dizem sobre nós">
-            Relatos de quem já passou pelo atendimento e acompanhou cada etapa com tranquilidade,
-            escuta e clareza.
+          <SectionHeading eyebrow="DEPOIMENTOS DE CLIENTES" title="O que dizem sobre nós">
+            Relatos de clientes que passaram pelo studio e aprovaram o cuidado, a leveza e o resultado.
           </SectionHeading>
 
           <GoogleReviews />

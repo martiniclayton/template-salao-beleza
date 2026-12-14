@@ -12,7 +12,7 @@ export const Route = createFileRoute("/tratamentos/$slug")({
       ? `${treatment.title} em São Paulo | ${CLINIC.name}`
       : `Tratamento | ${CLINIC.name}`;
     const description = treatment
-      ? `${treatment.shortPhrase} Avaliação individualizada na ${CLINIC.name}.`
+      ? `${treatment.shortPhrase} Agendamento personalizado na ${CLINIC.name}.`
       : `Conheça os tratamentos da ${CLINIC.name}.`;
     return {
       meta: [

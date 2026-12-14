@@ -8,16 +8,22 @@ export function BeforeAfter({
   afterSrc,
   beforeAlt,
   afterAlt,
+  aspectRatio = "natural",
 }: {
   beforeSrc: string;
   afterSrc: string;
   beforeAlt: string;
   afterAlt: string;
+  aspectRatio?: "natural" | "video";
 }) {
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const touchedRef = useRef(false);
+  const imageClassName =
+    aspectRatio === "video"
+      ? "absolute inset-0 h-full w-full object-cover object-center"
+      : "relative block h-auto w-full object-contain";
 
   // Hint that the handle is draggable: one soft sway the first time the
   // comparison is on screen, dropped as soon as the visitor uses it.
@@ -80,7 +86,7 @@ export function BeforeAfter({
     <div
       ref={frameRef}
       data-testid="before-after"
-      className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none sm:aspect-square lg:aspect-[6/5]"
+      className={`relative w-full ${aspectRatio === "video" ? "aspect-video" : ""} cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => setDragging(false)}
@@ -89,21 +95,28 @@ export function BeforeAfter({
       <img
         src={afterSrc}
         alt={afterAlt}
-        loading="lazy"
+        loading="eager"
         draggable={false}
-        width={1152}
-        height={1440}
-        className="absolute inset-0 size-full object-cover object-[50%_30%]"
+        width={768}
+        height={1024}
+        className={imageClassName}
       />
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+      <div
+        className="absolute inset-0 h-full w-full"
+        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+      >
         <img
           src={beforeSrc}
           alt={beforeAlt}
-          loading="lazy"
+          loading="eager"
           draggable={false}
-          width={1152}
-          height={1440}
-          className="absolute inset-0 size-full object-cover object-[50%_30%]"
+          width={768}
+          height={1024}
+          className={
+            aspectRatio === "video"
+              ? "absolute inset-0 h-full w-full object-cover object-center"
+              : "absolute inset-0 h-full w-full object-contain"
+          }
         />
       </div>
 

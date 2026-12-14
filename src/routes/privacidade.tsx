@@ -43,7 +43,7 @@ function PrivacyRoute() {
           {
             title: "Compartilhamento",
             paragraphs: [
-              "A solicitação é direcionada ao WhatsApp da clínica. O envio ocorre no aplicativo escolhido por você, que pode ter suas próprias regras de privacidade.",
+              "A solicitação é direcionada ao WhatsApp do studio. O envio ocorre no aplicativo escolhido por você, que pode ter suas próprias regras de privacidade.",
             ],
           },
           {

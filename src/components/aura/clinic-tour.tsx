@@ -17,7 +17,7 @@ const ARROW =
   "flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-[opacity,background-color] duration-200 hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-0";
 
 /**
- * "Conheça a clínica": horizontal carousel (3 photos per view on desktop) with
+ * "Conheça o studio": horizontal carousel (3 photos per view on desktop) with
  * side arrows, thumbnails and a lightbox. It never advances on its own.
  * Photos come from CLINIC_PHOTOS in content.ts (temporary stock photos).
  * Below the photos sits the institutional block (statement + differentials).
@@ -62,16 +62,15 @@ export function ClinicTour() {
   return (
     <section id="conheca" className="scroll-mt-24 pt-16 pb-8 md:pt-24 md:pb-12">
       <div className={CONTAINER}>
-        <SectionHeading eyebrow="Nosso espaço" title="Conheça a clínica" className="reveal">
-          Ambientes pensados para receber você com conforto, privacidade e tranquilidade, da chegada
-          ao pós-atendimento.
+        <SectionHeading eyebrow="NOSSO ESPAÇO" title="Conheça o studio" className="reveal">
+          Um ambiente acolhedor, organizado e tranquilo, pensado para você relaxar do início ao fim do atendimento.
         </SectionHeading>
 
         <div className="reveal-group relative mt-10 md:mt-14">
           <ul
             ref={scrollerRef}
             onScroll={sync}
-            aria-label="Fotos do espaço da clínica"
+            aria-label="Fotos do espaço do studio"
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] lg:gap-5"
           >
             {CLINIC_PHOTOS.map((photo, index) => (
@@ -159,24 +158,22 @@ export function ClinicTour() {
         >
           <div className="flex flex-col gap-5">
             <h3 className="type-headline text-foreground">
-              Cuidado com técnica, escuta e sem pressa
+              Beleza natural com técnica, escuta e sem pressa
             </h3>
             <p className="type-body text-muted-foreground">
-              Cada atendimento começa ouvindo você com atenção, respeitando seus traços, sua
-              anatomia e seus objetivos pessoais. Unimos rigor técnico e transparência para indicar
-              apenas o que faz sentido, priorizando resultados naturais e seguros.
+              Cada atendimento começa ouvindo você com atenção, analisando seus traços e entendendo o que valoriza o seu estilo. Trabalhamos com transparência e cuidado em cada etapa para entregar resultados harmônicos e duradouros.
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               <PillButton variant="glass" onClick={() => openBooking()}>
-                Agendar avaliação
+                Agendar horário
               </PillButton>
               <a href="#procedimentos" className={pillButtonVariants({ variant: "outline" })}>
-                Conhecer tratamentos
+                Conhecer serviços
               </a>
             </div>
           </div>
 
-          <ul aria-label="Diferenciais da clínica" className="flex flex-col">
+          <ul aria-label="Diferenciais do studio" className="flex flex-col">
             {DIFFERENTIALS.map((item) => (
               <li
                 key={item}

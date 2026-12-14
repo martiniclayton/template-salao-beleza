@@ -31,19 +31,19 @@ function TermsRoute() {
           {
             title: "Uso do site",
             paragraphs: [
-              "Este site apresenta informações gerais sobre a clínica, seus tratamentos e formas de contato. O uso é permitido para consulta e solicitação de agendamento.",
+              "Este site apresenta informações gerais sobre o studio, seus serviços e formas de contato. O uso é permitido para consulta e solicitação de agendamento.",
             ],
           },
           {
             title: "Conteúdo informativo",
             paragraphs: [
-              "Os textos não substituem avaliação profissional, diagnóstico ou orientação médica. Indicações, cuidados, sessões e resultados podem variar conforme cada caso.",
+              "Os textos são informativos. Cuidados, sessões e resultados podem variar conforme cada caso e são alinhados diretamente no atendimento.",
             ],
           },
           {
             title: "Agendamento",
             paragraphs: [
-              "O envio do formulário abre o WhatsApp com uma mensagem preenchida. O horário só é confirmado quando a equipe da clínica responde e conclui o atendimento.",
+              "O envio do formulário abre o WhatsApp com uma mensagem preenchida. O horário só é confirmado quando a equipe do studio responde e conclui o atendimento.",
             ],
           },
           {

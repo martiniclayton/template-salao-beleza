@@ -19,7 +19,7 @@ export function Footer() {
                 {CLINIC.name}
               </span>
               <p className="type-body max-w-xs text-muted-foreground">
-                Naturalidade, escuta e precisão clínica em cada etapa do cuidado com a sua pele.
+                Naturalidade, cuidado e precisão em cada detalhe do seu olhar, lábios e pele.
               </p>
             </div>
 
@@ -39,7 +39,7 @@ export function Footer() {
                     onClick={() => openBooking()}
                     className={`${linkClass} cursor-pointer`}
                   >
-                    Agendar avaliação
+                    Agendar horário
                   </button>
                 </li>
               </ul>

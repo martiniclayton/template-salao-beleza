@@ -14,8 +14,8 @@ const routeApi = getRouteApi("/");
 type Filter = "todos" | TreatmentCategory;
 const FILTERS: ReadonlyArray<{ value: Filter; label: string }> = [
   { value: "todos", label: "Todos" },
-  { value: "facial", label: "Facial" },
-  { value: "corporal", label: "Corporal" },
+  { value: "sobrancelhas-cilios", label: "Sobrancelhas & Cílios" },
+  { value: "labios-pele", label: "Lábios & Pele" },
 ];
 
 export function Specialties() {
@@ -38,9 +38,8 @@ export function Specialties() {
     <section id="procedimentos" className="scroll-mt-24 py-16 md:py-24">
       <div className={CONTAINER}>
         <div className="reveal flex min-w-0 flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Especialidades" title="Tratamentos para rosto e corpo">
-            Cada protocolo é definido após avaliação clínica individualizada, combinando técnicas
-            seguras e evidência científica para resultados naturais.
+          <SectionHeading eyebrow="ESPECIALIDADES" title="Cuidados para olhar, lábios e pele">
+            Cada serviço é planejado de acordo com o formato do seu rosto, a saúde dos fios e a textura da sua pele, com acabamento natural e elegante.
           </SectionHeading>
 
           <div

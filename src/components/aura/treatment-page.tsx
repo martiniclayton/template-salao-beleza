@@ -18,10 +18,10 @@ import { CONTAINER, SectionHeading } from "./section-heading";
 import { SiteNav } from "./site-nav";
 
 const GENERIC_COMPARISON = {
-  beforeSrc: "/media/resultado-antes.jpg",
-  afterSrc: "/media/resultado-depois.jpg",
-  beforeAlt: "Imagem ilustrativa antes do cuidado facial",
-  afterAlt: "Imagem ilustrativa depois do cuidado facial",
+  beforeSrc: "/media/resultado-antes-novo.jpeg",
+  afterSrc: "/media/resultado-depois-novo.jpeg",
+  beforeAlt: "Imagem ilustrativa antes do realce",
+  afterAlt: "Imagem ilustrativa depois do realce",
 } as const;
 
 function EvaluationCondition() {
@@ -61,7 +61,7 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
 
 export function TreatmentPage({ treatment }: { treatment: Treatment }) {
   const { openBooking } = useBooking();
-  const whatsappMessage = `Olá! Quero agendar uma avaliação para ${treatment.title}.`;
+  const whatsappMessage = `Olá! Quero agendar um horário para ${treatment.title}.`;
   const whatsappUrl = `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const others = TREATMENT_DATA.filter((item) => item.slug !== treatment.slug);
 
@@ -102,9 +102,9 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                   <PillButton
                     variant="glass"
                     onClick={() => openBooking(treatment.title)}
-                    aria-label={`Agendar avaliação para ${treatment.title}`}
+                    aria-label={`Agendar horário para ${treatment.title}`}
                   >
-                    Agendar avaliação
+                    Agendar horário
                   </PillButton>
                   <span className="type-small text-primary-foreground/85">
                     {CLINIC.avaliacaoTexto}
@@ -157,7 +157,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 eyebrow="Para quem é indicado"
                 title="Quando este cuidado faz sentido"
               >
-                A indicação definitiva depende de avaliação clínica individualizada.
+                A indicação definitiva é alinhada individualmente no atendimento.
               </SectionHeading>
               <ul className="mt-8 flex flex-col gap-4">
                 {treatment.indications.map((item) => (
@@ -282,15 +282,15 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             <div className="reveal flex flex-col items-center gap-5 rounded-[20px] bg-primary px-6 py-14 text-center text-primary-foreground sm:px-12">
               <span className="type-eyebrow text-primary-foreground/75">Próximo passo</span>
               <h2 className="type-headline max-w-2xl">
-                Agende uma avaliação para {treatment.title}
+                Agende um horário para {treatment.title}
               </h2>
               <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
                 <PillButton
                   variant="glass"
                   onClick={() => openBooking(treatment.title)}
-                  aria-label={`Agendar avaliação para ${treatment.title}`}
+                  aria-label={`Agendar horário para ${treatment.title}`}
                 >
-                  Agendar avaliação
+                  Agendar horário
                 </PillButton>
                 <a
                   href={whatsappUrl}
