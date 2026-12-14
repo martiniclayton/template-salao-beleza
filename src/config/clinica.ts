@@ -1,5 +1,5 @@
-const whatsappNumber = "5511999990000";
-const instagramUser = "studio";
+const whatsappNumber = "5585992301783";
+const instagramUser = "karlyfreitasbeauty";
 
 export type TreatmentCategory = "sobrancelhas-cilios" | "labios-pele";
 
@@ -13,14 +13,10 @@ export type Treatment = {
   shortPhrase: string;
   whatIs: readonly string[];
   indications: readonly string[];
-  contraindications?: readonly string[];
   steps: ReadonlyArray<{ title: string; description: string }>;
-  sessions: string;
   duration: string;
   careBefore: readonly string[];
   careAfter: readonly string[];
-  technology: string;
-  protocol?: string;
   price: string;
   faqs: ReadonlyArray<{ question: string; answer: string }>;
   comparison?: {
@@ -32,171 +28,151 @@ export type Treatment = {
 };
 
 export const CLINIC = {
-  name: "STUDIO AURA",
-  phone: "(11) 99999-0000",
+  name: "Karly Freitas Beauty Clinic & Academy",
+  phone: "+55 85 99230-1783",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappNumber,
-  email: "contato@studioaura.com.br",
   instagramUser,
   instagramUrl: `https://www.instagram.com/${instagramUser}/`,
-  hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",
+  hours: "Terça a sexta, 9h às 18h · Sábado, 9h às 16h",
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Studio+Aura",
-  avaliacaoGratuita: true,
-  avaliacaoTexto: "Avaliação e visagismo sem compromisso",
+    "https://www.google.com/maps/search/?api=1&query=Karly+Freitas+Beauty+Clinic+%26+Academy",
+  avaliacaoGratuita: false,
+  avaliacaoTexto: "Agende seu horário pelo WhatsApp",
   mostrarPrecos: true,
-  parcelamento: "Parcele conforme condições do studio",
   googleReviews: {
     rating: "5,0",
     stars: 5,
-    count: 128,
+    count: 9,
   },
   technologies: [
-    { name: "Nanofios & Visagismo", description: "Traços delicados e simetria respeitando a estrutura natural do seu rosto." },
-    { name: "Lash Lifting & Duo Lash", description: "Curvatura e volume na medida certa, valorizando os cílios com leveza." },
-    { name: "Blush Lips", description: "Cor translúcida e uniforme com acabamento suave para o dia a dia." },
-    { name: "Cuidados com a Pele", description: "Hidratação, renovação e viço para preparar e valorizar a pele." },
+    {
+      name: "Nanopigmentação",
+      description:
+        "Nanofios para sobrancelhas e pigmentação labial com técnica, cor e acabamento natural.",
+    },
+    {
+      name: "Cílios",
+      description:
+        "Lash lifting e extensões em fio a fio, volume brasileiro, fox eyes e efeito híbrido.",
+    },
+    {
+      name: "Laser",
+      description:
+        "Despigmentação e remoção a laser com orientação individualizada.",
+    },
+    {
+      name: "Cursos profissionais",
+      description:
+        "Formação prática em estética com foco em técnica, segurança e atendimento.",
+    },
   ],
 } as const;
 
-// ---------------------------------------------------------------------------
-// TROCAR: preços, tecnologias, protocolos e condições comerciais são exemplos
-// substituíveis pelo studio. Revise antes de publicar.
-// ---------------------------------------------------------------------------
 export const TREATMENT_DATA: readonly Treatment[] = [
   {
     slug: "design-de-sobrancelhas",
     title: "Design de Sobrancelhas",
     category: "sobrancelhas-cilios",
     description:
-      "Mapeamento e alinhamento com pinça, linha ou navalha para valorizar a expressão natural do rosto sem afinar em excesso.",
+      "Design personalizado para sobrancelhas femininas e masculinas, com alinhamento e definição que respeitam o formato do rosto.",
     image: "/media/design-sobrancelhas.jpeg",
-    imageAlt: "Design e alinhamento natural das sobrancelhas",
-    shortPhrase: "Design personalizado, fios alinhados e harmonia respeitando o formato do seu rosto.",
+    imageAlt: "Design personalizado de sobrancelhas",
+    shortPhrase:
+      "Alinhamento, definição e harmonia para sobrancelhas femininas e masculinas.",
     whatIs: [
-      "O design de sobrancelhas combina mapeamento, alinhamento e retirada precisa dos fios.",
-      "A técnica é ajustada ao formato do rosto, à densidade das sobrancelhas e ao efeito desejado.",
+      "O design de sobrancelhas avalia o formato do rosto, a densidade dos fios e o equilíbrio entre as sobrancelhas.",
+      "O atendimento pode incluir mapeamento, alinhamento e retirada de fios, sempre com uma proposta natural e adequada à sua expressão.",
     ],
     indications: [
-      "Perda gradual de firmeza e elasticidade",
-      "Pele com aspecto mais fino ou pouco viço",
-      "Suporte de contorno em áreas selecionadas",
-    ],
-    contraindications: [
-      "Gestação e amamentação devem ser avaliadas individualmente",
-      "Infecções ativas ou alterações de pele no local",
-      "Algumas condições exigem orientação prévia",
+      "Quem deseja alinhar e definir o formato das sobrancelhas.",
+      "Sobrancelhas com fios desalinhados ou crescimento irregular.",
+      "Atendimento feminino ou masculino com resultado natural.",
     ],
     steps: [
-      { title: "Avaliação", description: "Análise da pele, do contorno e dos objetivos." },
-      { title: "Planejamento", description: "Definição de pontos, técnica e cronograma." },
-      {
-        title: "Aplicação",
-        description: "Procedimento realizado com orientação e cuidados prévios.",
-      },
-      {
-        title: "Acompanhamento",
-        description: "Reavaliação para acompanhar a resposta ao protocolo.",
-      },
+      { title: "Conversa", description: "Entendimento do formato desejado e do seu estilo." },
+      { title: "Análise", description: "Avaliação do rosto, dos fios e do equilíbrio." },
+      { title: "Design", description: "Alinhamento e definição com técnica adequada." },
+      { title: "Orientação", description: "Cuidados simples para manter o resultado." },
     ],
-    sessions: "3 a 4 sessões",
-    duration: "40 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Evite exposição solar intensa no dia anterior.",
-      "Informe medicamentos, alergias e condições de saúde.",
-      "Siga as orientações específicas entregues na avaliação.",
+      "Chegue com a região limpa e sem maquiagem.",
+      "Informe alergias ou sensibilidades conhecidas.",
     ],
     careAfter: [
-      "Evite pressão intensa e calor excessivo no primeiro dia.",
-      "Use protetor solar e siga a rotina indicada.",
-      "Procure o studio diante de qualquer sinal incomum.",
+      "Evite tocar ou esfregar a região no dia.",
+      "Siga as orientações entregues no atendimento.",
     ],
-    technology: "Bioestimulador de colágeno",
-    protocol: "Protocolo Aura Glow",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "Quando os efeitos começam a aparecer?",
+        question: "O design atende homens?",
         answer:
-          "A resposta é gradual e varia conforme o protocolo, a pele e a resposta individual. O planejamento é explicado durante a avaliação.",
+          "Sim. O atendimento é personalizado para sobrancelhas masculinas e femininas.",
       },
       {
-        question: "O procedimento dói?",
+        question: "O resultado fica muito marcado?",
         answer:
-          "Há desconforto variável. A equipe orienta sobre anestesia tópica e medidas de conforto adequadas ao caso.",
+          "O objetivo é respeitar o formato natural e entregar um acabamento equilibrado.",
       },
       {
-        question: "Posso voltar às atividades no mesmo dia?",
+        question: "Como agendar?",
         answer:
-          "Geralmente há retorno breve às atividades, respeitando os cuidados entregues e evitando esforço ou calor excessivo no início.",
+          "Use o agendamento pelo WhatsApp para consultar disponibilidade e valores.",
       },
     ],
-    comparison: {
-      beforeSrc: "/media/resultado-antes.jpg",
-      afterSrc: "/media/resultado-depois.jpg",
-      beforeAlt: "Imagem ilustrativa antes do cuidado",
-      afterAlt: "Imagem ilustrativa depois do cuidado",
-    },
   },
   {
     slug: "nanofios",
-    title: "Nanofios",
+    title: "Nanofios — nanopigmentação de sobrancelhas",
     category: "sobrancelhas-cilios",
     description:
-      "Técnica de micropigmentação com traços ultrafinos que imitam os fios naturais, preenchendo falhas com suavidade e sem efeito chapado.",
+      "Nanopigmentação com técnica nanofios para criar traços finos, preenchimento suave e efeito natural nas sobrancelhas.",
     image: "/media/nanofios.jpeg",
-    imageAlt: "Sobrancelhas preenchidas com técnica de nanofios",
-    shortPhrase: "Traços ultrafinos e preenchimento suave para sobrancelhas naturalíssimas.",
+    imageAlt: "Nanopigmentação de sobrancelhas com técnica nanofios",
+    shortPhrase:
+      "Traços finos e preenchimento suave para sobrancelhas com aspecto natural.",
     whatIs: [
-      "Os nanofios são desenhados para acompanhar a direção dos fios naturais e reconstruir áreas com falhas.",
-      "A escolha de cor, espessura e definição é feita após análise individual das sobrancelhas.",
+      "Os nanofios são uma técnica de nanopigmentação que desenha traços finos acompanhando a direção dos fios naturais.",
+      "Cor, espessura e desenho são definidos a partir das sobrancelhas, do tom de pele e do resultado desejado.",
     ],
     indications: [
-      "Desejo de equilíbrio entre regiões do rosto",
-      "Definição suave de contorno ou projeção",
-      "Tratamento de áreas selecionadas com resultado natural",
-    ],
-    contraindications: [
-      "Gestação e amamentação exigem avaliação específica",
-      "Processos infecciosos ou inflamatórios ativos",
-      "Reações alérgicas conhecidas devem ser informadas",
+      "Sobrancelhas com falhas ou menor densidade de fios.",
+      "Quem busca definição suave e aspecto natural.",
+      "Pessoas que desejam harmonizar o desenho das sobrancelhas.",
     ],
     steps: [
-      { title: "Escuta", description: "Conhecimento dos objetivos e das expectativas." },
-      { title: "Análise", description: "Avaliação de proporções, pele e movimentos." },
-      { title: "Planejamento", description: "Definição das áreas e técnicas possíveis." },
-      { title: "Revisão", description: "Acompanhamento da resposta e dos cuidados." },
+      { title: "Conversa", description: "Conhecimento das expectativas e do estilo desejado." },
+      { title: "Análise", description: "Avaliação das sobrancelhas, do tom e do formato." },
+      { title: "Desenho", description: "Planejamento do traço e da cor." },
+      { title: "Aplicação", description: "Execução da técnica nanofios com orientação." },
     ],
-    sessions: "1 sessão",
-    duration: "60 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Evite álcool e medicamentos que aumentam sangramento, se orientado.",
-      "Informe procedimentos anteriores e medicamentos em uso.",
-      "Chegue sem maquiagem na região a ser tratada.",
+      "Chegue com a região limpa e sem maquiagem.",
+      "Informe medicamentos, alergias ou atendimentos anteriores.",
     ],
     careAfter: [
-      "Evite pressão intensa e calor no primeiro dia.",
-      "Não massageie a área sem orientação.",
-      "Use protetor solar e siga as recomendações da equipe.",
+      "Siga os cuidados entregues pela especialista.",
+      "Evite esfregar ou molhar a região conforme a orientação.",
     ],
-    technology: "MD Codes",
-    protocol: "Protocolo Aura Equilíbrio",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "A harmonização deixa o rosto artificial?",
+        question: "A técnica nanofios fica natural?",
         answer:
-          "A abordagem sutil busca respeitar os traços e proporções naturais. A indicação e a quantidade são definidas após avaliação.",
+          "A proposta é criar traços finos e integrados ao desenho das sobrancelhas.",
       },
       {
-        question: "Quanto tempo dura o efeito?",
+        question: "O desenho é igual para todas?",
         answer:
-          "A duração varia conforme a técnica, a área tratada e a resposta individual. Isso é explicado no plano de cuidado.",
+          "Não. Cor, espessura e formato são planejados para cada pessoa.",
       },
       {
-        question: "Há necessidade de revisão?",
+        question: "Como saber o valor e o horário?",
         answer:
-          "A revisão pode fazer parte do acompanhamento, especialmente para avaliar resposta e orientar próximos passos.",
+          "Consulte valores e disponibilidade pelo WhatsApp no agendamento.",
       },
     ],
   },
@@ -205,258 +181,224 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     title: "Lash Lifting",
     category: "sobrancelhas-cilios",
     description:
-      "Curvatura, alinhamento e tratamento nutritivo dos cílios naturais desde a raiz, entregando olhar aberto e definido por várias semanas.",
+      "Lash lifting para curvar e realçar os cílios naturais desde a raiz, com um olhar mais aberto e definido.",
     image: "/media/lash-lifting.jpeg",
     imageAlt: "Cílios naturais curvados com lash lifting",
-    shortPhrase: "Cílios naturais curvados desde a raiz para um olhar mais aberto.",
+    shortPhrase:
+      "Curvatura e definição para realçar os cílios naturais.",
     whatIs: [
-      "O Lash Lifting realça a curvatura dos cílios naturais com técnica segura e resultado duradouro.",
-      "O serviço inclui alinhamento dos fios e cuidados que valorizam o olhar sem alongamentos artificiais.",
+      "O lash lifting realça a curvatura dos cílios naturais e ajuda a abrir o olhar.",
+      "O atendimento considera o comprimento, a direção e a saúde dos fios para definir a técnica.",
     ],
     indications: [
-      "Linhas de expressão na testa ou região dos olhos",
-      "Padrões de movimento que geram marcas repetidas",
-      "Suavização de linhas sem perder expressão",
-    ],
-    contraindications: [
-      "Gestação e amamentação exigem avaliação específica",
-      "Infecções ou inflamações na região",
-      "Algumas condições neuromusculares demandam avaliação prévia",
+      "Quem deseja realçar cílios naturais sem alongamento.",
+      "Cílios retos ou com curvatura pouco evidente.",
+      "Quem busca um olhar definido no dia a dia.",
     ],
     steps: [
-      { title: "Avaliação", description: "Análise das linhas em repouso e em movimento." },
-      { title: "Mapeamento", description: "Definição dos pontos e da dose adequada." },
-      { title: "Aplicação", description: "Procedimento breve, com cuidados orientados." },
-      { title: "Reavaliação", description: "Conferência da resposta em retorno programado." },
+      { title: "Avaliação", description: "Análise dos cílios naturais e do efeito desejado." },
+      { title: "Preparação", description: "Organização dos fios para o atendimento." },
+      { title: "Lifting", description: "Curvatura e acabamento realizados com cuidado." },
+      { title: "Orientação", description: "Cuidados e recomendações após o atendimento." },
     ],
-    sessions: "1 sessão",
-    duration: "30 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Informe medicamentos e condições de saúde relevantes.",
-      "Evite álcool e atividade física intensa no dia anterior.",
-      "Chegue com a pele limpa na região tratada.",
+      "Chegue sem máscara ou resíduos de maquiagem nos cílios.",
+      "Informe alergias ou sensibilidades conhecidas.",
     ],
     careAfter: [
-      "Evite deitar e massagear a região por algumas horas.",
-      "Não pratique atividade intensa no mesmo dia.",
-      "Siga as orientações de retorno da equipe.",
+      "Evite esfregar os olhos conforme a orientação entregue.",
+      "Siga os cuidados informados pela lash designer.",
     ],
-    technology: "Toxina botulínica",
-    protocol: "Protocolo Aura Expressão",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "Quando o efeito aparece?",
+        question: "Lash lifting é alongamento?",
         answer:
-          "A resposta costuma ser gradual. O prazo e a avaliação de retorno são informados durante o atendimento.",
+          "Não. O serviço realça a curvatura dos cílios naturais.",
       },
       {
-        question: "Vou ficar sem expressão?",
+        question: "Posso usar máscara depois?",
         answer:
-          "O objetivo é suavizar linhas preservando movimentos naturais. A dose e os pontos são planejados para o seu caso.",
+          "As orientações de uso são informadas no atendimento.",
       },
       {
-        question: "Quanto tempo dura?",
+        question: "Como agendar?",
         answer:
-          "A duração varia de pessoa para pessoa e depende da área tratada, da dose e de fatores individuais.",
+          "Agende pelo WhatsApp para confirmar horário e valores.",
       },
     ],
   },
   {
-    slug: "duo-lash",
-    title: "Duo Lash",
+    slug: "extensao-de-cilios",
+    title: "Extensão de Cílios — fio a fio, volume brasileiro e fox eyes",
     category: "sobrancelhas-cilios",
     description:
-      "Aplicação de fios leves e estratégicos para dar volume equilibrado, comprimento e definição ao olhar com conforto no dia a dia.",
+      "Extensão de cílios com técnicas fio a fio, volume brasileiro, fox eyes e efeito híbrido/Serena.",
     image: "/media/duo-lash.jpeg",
-    imageAlt: "Olhar realçado com aplicação de Duo Lash",
-    shortPhrase: "Volume leve e estratégico para um olhar definido e natural.",
+    imageAlt: "Extensão de cílios com acabamento personalizado",
+    shortPhrase:
+      "Volume e alongamento personalizados em fio a fio, volume brasileiro, fox eyes ou efeito híbrido.",
     whatIs: [
-      "O Duo Lash utiliza fios leves posicionados conforme o formato dos olhos e a densidade dos cílios naturais.",
-      "O resultado é personalizado para equilibrar volume, comprimento e conforto.",
+      "A extensão de cílios adiciona fios leves para criar alongamento, volume e definição conforme o formato dos olhos.",
+      "A técnica é escolhida entre fio a fio, volume brasileiro, fox eyes ou efeito híbrido/Serena.",
     ],
     indications: [
-      "Flacidez leve ou moderada em áreas selecionadas",
-      "Pele com perda de firmeza ou elasticidade",
-      "Melhora da textura em abdômen, braços ou glúteos",
-    ],
-    contraindications: [
-      "Gestação e amamentação exigem avaliação específica",
-      "Lesões, infecções ou inflamações na área",
-      "Condicionantes clínicos devem ser informados na avaliação",
+      "Quem deseja mais volume ou alongamento nos cílios.",
+      "Olhar que pede um acabamento mais aberto ou alongado.",
+      "Quem busca uma opção personalizada para o dia a dia.",
     ],
     steps: [
-      { title: "Análise", description: "Análise da saúde dos fios e do formato dos olhos." },
-      { title: "Plano", description: "Escolha de técnica, ativos e frequência." },
-      { title: "Sessões", description: "Aplicação conforme o protocolo definido." },
-      { title: "Acompanhamento", description: "Reavaliação da resposta ao longo do plano." },
+      { title: "Conversa", description: "Escolha do efeito, volume e comprimento desejados." },
+      { title: "Análise", description: "Avaliação dos cílios naturais e do formato dos olhos." },
+      { title: "Aplicação", description: "Posicionamento dos fios conforme a técnica escolhida." },
+      { title: "Finalização", description: "Revisão do acabamento e orientações de cuidados." },
     ],
-    sessions: "3 a 5 sessões",
-    duration: "50 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Informe medicamentos e condições de saúde.",
-      "Evite exposição solar intensa na área.",
-      "Siga as orientações do protocolo antes da sessão.",
+      "Chegue sem maquiagem ou resíduos na região dos olhos.",
+      "Informe alergias ou sensibilidades conhecidas.",
     ],
     careAfter: [
-      "Evite calor e esforço intenso no mesmo dia.",
-      "Hidrate a pele conforme orientação.",
-      "Use proteção solar em áreas expostas.",
+      "Evite puxar ou esfregar os fios.",
+      "Siga a rotina de higienização e cuidados indicada.",
     ],
-    technology: "Aplicação de fios leves",
-    protocol: "Protocolo Aura Corpo",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "Em quantas sessões vejo mudanças?",
+        question: "Quais técnicas estão disponíveis?",
         answer:
-          "A resposta é gradual e depende da área, da pele e do protocolo. O cronograma é definido na avaliação.",
+          "Fio a fio, volume brasileiro, fox eyes e efeito híbrido/Serena.",
       },
       {
-        question: "Serve para qualquer área?",
+        question: "Qual técnica é ideal para mim?",
         answer:
-          "A indicação depende da anatomia e da qualidade da pele. Algumas regiões podem precisar de técnicas diferentes.",
+          "A escolha é feita conforme os cílios naturais, o formato dos olhos e o efeito desejado.",
       },
       {
-        question: "Há afastamento das atividades?",
+        question: "Como agendar?",
         answer:
-          "Em geral o retorno é breve, mas os cuidados específicos podem variar conforme o protocolo.",
+          "Use o WhatsApp para consultar valores e disponibilidade.",
       },
     ],
   },
   {
-    slug: "blush-lips",
-    title: "Blush Lips",
+    slug: "nanopigmentacao-labial",
+    title: "Nanopigmentação Labial",
     category: "labios-pele",
     description:
-      "Revitalização e pigmentação suave nos lábios para devolver cor saudável, melhorar o contorno e criar efeito corado natural.",
+      "Nanopigmentação labial para cor suave, contorno definido e acabamento natural.",
     image: "/media/blush-lips.jpeg",
-    imageAlt: "Lábios com cor suave e natural",
-    shortPhrase: "Cor translúcida e contorno suave para lábios naturalmente iluminados.",
+    imageAlt: "Nanopigmentação labial com cor natural",
+    shortPhrase:
+      "Cor suave e contorno delicado para lábios com aparência natural.",
     whatIs: [
-      "O Blush Lips combina preparação, pigmentação suave e cuidado com o contorno dos lábios.",
-      "A tonalidade é escolhida para harmonizar com o tom de pele e o estilo da cliente.",
+      "A nanopigmentação labial trabalha cor e contorno para realçar a aparência dos lábios.",
+      "A tonalidade e o desenho são definidos em conversa com a cliente, considerando tom de pele e efeito desejado.",
     ],
     indications: [
-      "Flacidez localizada em regiões selecionadas",
-      "Desejo de sustentação tecidual sem cirurgia",
-      "Melhora do contorno em áreas avaliadas",
-    ],
-    contraindications: [
-      "Implantes ou dispositivos na área exigem avaliação",
-      "Gestação e amamentação devem ser avaliadas",
-      "Infecções, lesões ou alterações de pele no local",
+      "Quem deseja uma cor mais uniforme nos lábios.",
+      "Lábios que pedem contorno ou definição suave.",
+      "Quem busca um efeito corado e natural.",
     ],
     steps: [
-      { title: "Avaliação", description: "Análise da pele, flacidez e área de interesse." },
-      { title: "Mapeamento", description: "Definição de profundidades e pontos." },
-      { title: "Aplicação", description: "Realização do protocolo com a tecnologia indicada." },
-      { title: "Retorno", description: "Avaliação da resposta e orientação para continuidade." },
+      { title: "Conversa", description: "Definição da cor e do efeito desejado." },
+      { title: "Análise", description: "Avaliação do tom, contorno e características dos lábios." },
+      { title: "Desenho", description: "Planejamento do contorno e da tonalidade." },
+      { title: "Aplicação", description: "Execução da nanopigmentação com orientação." },
     ],
-    sessions: "1 a 2 sessões",
-    duration: "60 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Informe implantes, medicamentos e condições de saúde.",
-      "Evite exposição solar intensa na área.",
-      "Siga as orientações de preparo da pele.",
+      "Informe alergias, medicamentos e atendimentos anteriores.",
+      "Chegue com os lábios limpos e sem maquiagem.",
     ],
     careAfter: [
-      "Evite calor intenso e atividade vigorosa no mesmo dia.",
-      "Use protetor solar em áreas expostas.",
-      "Acompanhe os sinais e mantenha o retorno indicado.",
+      "Siga as orientações de cuidados entregues no atendimento.",
+      "Evite manipular ou remover qualquer descamação.",
     ],
-    technology: "Ultraformer MPT",
-    protocol: "Protocolo Aura Lift",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "O ultrassom microfocado é invasivo?",
+        question: "A cor é escolhida individualmente?",
         answer:
-          "É uma tecnologia não invasiva. A profundidade e os pontos são definidos conforme a avaliação.",
+          "Sim. A tonalidade é planejada conforme o tom de pele e o efeito desejado.",
       },
       {
-        question: "Quando a melhora é percebida?",
+        question: "O resultado fica muito intenso?",
         answer:
-          "A resposta é progressiva e varia conforme a área e a pele. O prazo é explicado no plano de cuidado.",
+          "O objetivo é um acabamento suave e natural, alinhado à sua preferência.",
       },
       {
-        question: "Quantas sessões são necessárias?",
-        answer: "Pode haver uma ou duas sessões, conforme o protocolo e a resposta individual.",
+        question: "Como consultar valores?",
+        answer:
+          "Use o WhatsApp para consultar valores e disponibilidade.",
       },
     ],
   },
   {
-    slug: "cuidados-com-a-pele",
-    title: "Cuidados com a Pele",
+    slug: "cuidados-com-a-pele-e-laser",
+    title: "Cuidados com a Pele e Laser",
     category: "labios-pele",
     description:
-      "Protocolos de limpeza, hidratação e revitalização facial para devolver viço, maciez, luminosidade e conforto à pele.",
+      "Cuidados com a pele, dreno detox e remoção ou despigmentação a laser, conforme indicação e avaliação.",
     image: "/media/pele-glow.jpeg",
-    imageAlt: "Pele revitalizada com acabamento luminoso",
-    shortPhrase:     "Cuidado leve, personalizado e atento às necessidades da pele.",
+    imageAlt: "Cuidados com a pele e laser",
+    shortPhrase:
+      "Cuidado facial, dreno detox e laser com orientação individualizada.",
     whatIs: [
-      "Os cuidados faciais são definidos pela textura da pele, pelas necessidades atuais e pelo resultado desejado.",
-      "Cada protocolo combina limpeza, hidratação e ativos para estimular conforto e luminosidade.",
+      "Este serviço reúne cuidados com a pele, dreno detox e remoção ou despigmentação a laser.",
+      "A técnica indicada é definida após conversa sobre o objetivo e a condição da pele.",
     ],
     indications: [
-      "Sensação de retenção ou peso em regiões selecionadas",
-      "Pele com textura irregular ou pouco uniforme",
-      "Desejo de cuidado com a pele com foco em bem-estar",
-    ],
-    contraindications: [
-      "Trombose, processos infecciosos ou inflamatórios ativos",
-      "Gestação exige avaliação específica",
-      "Algumas condições de saúde exigem orientação prévia",
+      "Quem busca um cuidado facial personalizado.",
+      "Pessoas interessadas em dreno detox.",
+      "Quem deseja avaliar remoção ou despigmentação a laser.",
     ],
     steps: [
-      { title: "Análise", description: "Conversa sobre objetivos e necessidades da pele." },
-      { title: "Seleção", description: "Definição de ativos e técnicas adequadas." },
-      { title: "Sessão", description: "Aplicação com ritmo e pressão personalizados." },
-      { title: "Orientação", description: "Cuidados e frequência indicados pela equipe." },
+      { title: "Conversa", description: "Entendimento do objetivo e da condição atual da pele." },
+      { title: "Avaliação", description: "Definição do cuidado ou da técnica de laser indicada." },
+      { title: "Aplicação", description: "Execução do serviço escolhido com orientação." },
+      { title: "Cuidados", description: "Orientações para o período após o atendimento." },
     ],
-    sessions: "4 a 6 sessões",
-    duration: "60 min por sessão",
+    duration: "Duração definida no agendamento",
     careBefore: [
-      "Informe condições circulatórias e medicamentos.",
-      "Evite refeições muito pesadas imediatamente antes.",
-      "Hidrate-se conforme orientação da equipe.",
+      "Informe atendimentos anteriores, medicamentos e sensibilidades.",
+      "Chegue com a pele limpa, quando o serviço exigir.",
     ],
     careAfter: [
-      "Mantenha hidratação e siga a orientação de rotina.",
-      "Evite esforço intenso logo após a sessão.",
-      "Comunique qualquer sinal incomum ao studio.",
+      "Siga as orientações específicas para o cuidado realizado.",
+      "Evite exposição ou produtos não indicados até receber novas orientações.",
     ],
-    technology: "Hidratação e revitalização facial",
-    protocol: "Protocolo Aura Fluxo",
-    price: "A partir de R$ [valor]",
+    price: "Consulte valores e horários no agendamento.",
     faqs: [
       {
-        question: "A drenagem é indicada para todas as pessoas?",
+        question: "Quais serviços estão incluídos?",
         answer:
-          "Não. Algumas condições exigem orientação prévia ou impedem o procedimento. Isso é verificado antes do atendimento.",
+          "Cuidados com a pele, dreno detox e remoção ou despigmentação a laser.",
       },
       {
-        question: "Quantas sessões são recomendadas?",
+        question: "Qual serviço é indicado para mim?",
         answer:
-          "A frequência é definida conforme os objetivos e a resposta individual. A indicação de quatro a seis sessões é apenas uma referência.",
+          "A indicação é definida na conversa e avaliação antes do atendimento.",
       },
       {
-        question: "A sessão é dolorosa?",
+        question: "Como consultar valores?",
         answer:
-          "A pressão é ajustada ao conforto e às necessidades da pessoa. A equipe orienta sobre qualquer sensação incomum.",
+          "Use o WhatsApp para informar o interesse e consultar disponibilidade.",
       },
     ],
   },
 ] as const;
 
 export const LOCATION = {
-  street: "[preencher]",
-  district: "[preencher]",
-  zip: "[preencher]",
-  fullAddress: "[preencher]",
-  mapsQuery: "Studio Aura",
+  street: "Rua Torres Câmara, 280, Loja 01",
+  district: "Aldeota",
+  zip: "Fortaleza/CE",
+  fullAddress: "Rua Torres Câmara, 280, Loja 01, Aldeota, Fortaleza/CE",
+  mapsQuery: "Rua Torres Câmara, 280, Loja 01, Aldeota, Fortaleza/CE",
   hours: [
-    { days: "[preencher]", time: "[preencher]" },
+    { days: "Terça a sexta", time: "9h às 18h" },
+    { days: "Sábado", time: "9h às 16h" },
   ],
 } as const;
 

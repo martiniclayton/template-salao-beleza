@@ -3,12 +3,12 @@ import { TREATMENT_DATA, type TreatmentCategory } from "@/config/clinica";
 export type { TreatmentCategory } from "@/config/clinica";
 
 export const PROCEDURES_STRIP = [
-  "Nanofios",
-  "Lash Lifting",
-  "Duo Lash",
-  "Blush Lips",
   "Design de Sobrancelhas",
-  "Cuidados com a Pele",
+  "Nanofios — nanopigmentação",
+  "Lash Lifting",
+  "Extensão de Cílios",
+  "Nanopigmentação Labial",
+  "Cuidados com a Pele e Laser",
 ] as const;
 
 export const TREATMENTS = TREATMENT_DATA;
@@ -27,19 +27,19 @@ export const STEPS = [
   {
     title: "Análise e alinhamento",
     description:
-      "Conversamos sobre o resultado desejado, formato, cor ou protocolo ideal para você.",
+      "Conversamos sobre o resultado desejado, formato, cor ou técnica ideal para você.",
   },
   {
-    title: "Procedimento e cuidados",
+    title: "Atendimento e cuidados",
     description:
-      "Realizamos o serviço com precisão e entregamos todas as orientações pós-atendimento.",
+      "Realizamos o serviço com precisão e entregamos todas as orientações de cuidado.",
   },
 ] as const;
 
 export const DIFFERENTIALS = [
   "Análise individualizada de traços e necessidades antes de iniciar.",
   "Atendimento com hora marcada e ambiente tranquilo.",
-  "Orientações claras sobre preparo e cuidados após cada procedimento.",
+  "Orientações claras sobre preparo e cuidados após cada atendimento.",
   "Acompanhamento e orientações de manutenção quando necessário.",
 ] as const;
 
@@ -47,7 +47,7 @@ export const FAQS = [
   {
     question: "Como funciona o atendimento inicial?",
     answer:
-      "Avaliamos seus traços, fios ou pele e alinhamos o formato, tonalidade ou protocolo mais indicado para o seu objetivo.",
+      "Avaliamos seus traços, fios ou pele e alinhamos o formato, tonalidade ou técnica mais indicada para o seu objetivo.",
   },
   {
     question: "Como posso agendar meu horário?",
@@ -55,17 +55,17 @@ export const FAQS = [
       "Você pode agendar diretamente pelo botão de agendamento ou pelo WhatsApp do studio.",
   },
   {
-    question: "Qual a diferença entre Lash Lifting e Duo Lash?",
+    question: "Qual a diferença entre Lash Lifting e extensão de cílios?",
     answer:
-      "O Lash Lifting curva e realça os seus cílios naturais; o Duo Lash adiciona fios leves para dar volume e definição ao olhar.",
+      "O Lash Lifting curva e realça os cílios naturais; a extensão adiciona fios leves para volume e definição.",
   },
   {
-    question: "Como ficam os resultados de Nanofios e Blush Lips?",
+    question: "Como ficam os resultados de Nanofios e nanopigmentação labial?",
     answer:
-      "Ambos buscam naturalidade: Nanofios cria fios finos integrados às sobrancelhas e Blush Lips entrega efeito corado suave nos lábios.",
+      "Ambos buscam naturalidade: Nanofios cria traços finos nas sobrancelhas e a nanopigmentação labial entrega cor suave nos lábios.",
   },
   {
-    question: "Preciso de cuidados após o procedimento?",
+    question: "Preciso de cuidados após o atendimento?",
     answer:
       "Sim, entregamos orientações simples e objetivas sobre hidratação, higienização e o que evitar nos primeiros dias para melhor fixação e durabilidade.",
   },
@@ -76,38 +76,6 @@ export const FAQS = [
   },
 ] as const;
 
-export const TESTIMONIALS = {
-  featured: {
-    name: "Camila Rezende",
-    treatment: "Nanofios",
-    tag: "Nanofios",
-    date: "há 2 semanas",
-    quote:
-      "Tinha receio de as sobrancelhas ficarem marcadas, mas o resultado em nanofios ficou super natural e delicado. O atendimento foi calmo e muito atencioso.",
-  },
-  // TROCAR: o tratamento de cada paciente abaixo é um exemplo.
-  others: [
-    {
-      name: "Mariana Teixeira",
-      treatment: "Lash Lifting",
-      tag: "Lash Lifting",
-      date: "há 1 mês",
-      quote:
-        "Fiz lash lifting e a diferença no olhar é incrível no dia a dia. Acordo pronta sem depender de curvex ou rímel.",
-    },
-    {
-      name: "Beatriz Moura",
-      treatment: "Blush Lips",
-      tag: "Blush Lips",
-      date: "há 3 semanas",
-      quote:
-        "O blush lips deixou meus lábios com uma cor saudável e natural, do jeito que eu queria. Ambiente super agradável e pontual.",
-    },
-  ],
-} as const;
-
-// Esteira "Resultados reais": cada foto leva o nome do procedimento.
-// TROCAR: substitua pelas fotos reais de resultados do studio.
 export const RESULTS_GALLERY = [
   {
     src: "/media/nanofios.jpeg",
@@ -126,12 +94,12 @@ export const RESULTS_GALLERY = [
   },
   {
     src: "/media/duo-lash.jpeg",
-    caption: "Duo Lash",
-    alt: "Olhar realçado com Duo Lash",
+    caption: "Extensão de Cílios",
+    alt: "Olhar realçado com extensão de cílios",
   },
   {
     src: "/media/blush-lips.jpeg",
-    caption: "Blush Lips",
+    caption: "Nanopigmentação Labial",
     alt: "Lábios com cor suave e natural",
   },
   {
@@ -141,33 +109,19 @@ export const RESULTS_GALLERY = [
   },
 ] as const;
 
-// ---------------------------------------------------------------------------
-// TROCAR: formação, especializações, anos de experiência e números são
-// EXEMPLOS para o modelo. Substitua pelos dados reais da especialista responsável.
-// ---------------------------------------------------------------------------
 export const DOCTOR = {
-  name: "[Nome da Especialista]",
-  specialty: "Especialista em Sobrancelhas, Cílios, Lábios e Estética Facial",
+  name: "Karly Freitas",
+  specialty: "Fundadora e especialista",
   registration: "",
   photo: "/media/especialista.jpeg",
-  bio: "Com [X]+ anos de experiência na área da beleza, [Nome da Especialista] conduz cada atendimento com atenção aos detalhes, técnica apurada e escuta individualizada para realçar seus traços com naturalidade.",
-  stats: [
-    { value: "[anos]+", label: "anos de experiência" },
-    { value: "[número]+", label: "atendimentos realizados" },
-  ],
+  bio: "Karly Freitas conduz a Beauty Clinic & Academy com foco em técnica, sofisticação e resultados naturais.",
+  stats: [],
   credentials: [
-    "Especialização em Nanofios e Design de Sobrancelhas",
-    "Formação em Lash Lifting e técnicas de cílios (Duo Lash)",
-    "Especialização em Blush Lips e revitalização labial",
-    "Aperfeiçoamento em estética facial e cuidados com a pele",
-    "Mapeamento facial e visagismo aplicado à beleza",
+    "Cris — designer de sobrancelhas",
+    "Yasmin Almeida — lash designer, cílios, brow e lash lifting",
   ],
 } as const;
 
-// ---------------------------------------------------------------------------
-// TROCAR: fotos TEMPORÁRIAS de banco de imagens (Unsplash). Substitua pelas
-// Fotos reais do espaço do studio, mantendo os arquivos em public/media.
-// ---------------------------------------------------------------------------
 export const CLINIC_PHOTOS = [
   {
     src: "/media/espaco-recepcao.jpg",
@@ -197,7 +151,7 @@ export const CLINIC_PHOTOS = [
   {
     src: "/media/espaco-corporal.jpg",
     caption: "Sala de Atendimento",
-    alt: "Sala reservada para procedimentos de beleza",
+    alt: "Sala reservada para atendimentos de beleza",
   },
   {
     src: "/media/espaco-lounge.jpg",
@@ -214,12 +168,12 @@ export const CLINIC_PHOTOS = [
 // Rodapé
 export const NAV_LINKS = [
   { label: "Início", href: "#inicio" },
-  { label: "Especialidades", href: "#procedimentos" },
+  { label: "Serviços", href: "#servicos" },
   { label: "Resultados reais", href: "#resultados-reais" },
   { label: "Quem cuida de você", href: "#quem-cuida" },
   { label: "Conheça o studio", href: "#conheca" },
   { label: "Como Funciona", href: "#clinica" },
-  { label: "Depoimentos", href: "#depoimentos" },
+  { label: "Avaliações", href: "#avaliacoes" },
   { label: "Dúvidas Frequentes", href: "#faq" },
   { label: "Localização", href: "#localizacao" },
 ] as const;
@@ -228,12 +182,12 @@ export const NAV_LINKS = [
 // largas; todos aparecem no menu aberto pelo botão.
 export const HEADER_LINKS = [
   { label: "Antes e depois", href: "#resultados", inline: true },
-  { label: "Especialidades", href: "#procedimentos", inline: true },
+  { label: "Serviços", href: "#servicos", inline: true },
   { label: "Resultados reais", href: "#resultados-reais", inline: true },
   { label: "Quem cuida de você", href: "#quem-cuida", inline: true },
   { label: "Conheça o studio", href: "#conheca", inline: true },
   { label: "Como Funciona", href: "#clinica", inline: false },
-  { label: "Depoimentos", href: "#depoimentos", inline: false },
+  { label: "Avaliações", href: "#avaliacoes", inline: false },
   { label: "FAQ", href: "#faq", inline: true },
   { label: "Localização", href: "#localizacao", inline: true },
 ] as const;

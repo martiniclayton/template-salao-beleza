@@ -53,9 +53,6 @@ export function Footer() {
                 <a href={CLINIC.phoneHref} className={linkClass}>
                   Telefone: {CLINIC.phone}
                 </a>
-                <a href={`mailto:${CLINIC.email}`} className={linkClass}>
-                  {CLINIC.email}
-                </a>
                 <a href={`https://wa.me/${CLINIC.whatsappNumber}`} className={linkClass}>
                   WhatsApp: {CLINIC.phone}
                 </a>

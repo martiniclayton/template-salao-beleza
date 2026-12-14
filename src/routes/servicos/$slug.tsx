@@ -5,15 +5,15 @@ import { TreatmentPage } from "@/components/aura/treatment-page";
 import { useScrollReveal } from "@/components/aura/reveal";
 import { CLINIC, TREATMENT_DATA } from "@/config/clinica";
 
-export const Route = createFileRoute("/tratamentos/$slug")({
+export const Route = createFileRoute("/servicos/$slug")({
   head: ({ params }) => {
     const treatment = TREATMENT_DATA.find((item) => item.slug === params.slug);
     const title = treatment
-      ? `${treatment.title} em São Paulo | ${CLINIC.name}`
-      : `Tratamento | ${CLINIC.name}`;
+      ? `${treatment.title} em Fortaleza | ${CLINIC.name}`
+      : `Serviço | ${CLINIC.name}`;
     const description = treatment
       ? `${treatment.shortPhrase} Agendamento personalizado na ${CLINIC.name}.`
-      : `Conheça os tratamentos da ${CLINIC.name}.`;
+      : `Conheça os serviços da ${CLINIC.name}.`;
     return {
       meta: [
         { title },
@@ -36,7 +36,7 @@ function TreatmentRoute() {
     return (
       <div className="flex min-h-screen items-center justify-center px-4 text-center">
         <div>
-          <h1 className="text-2xl font-light text-foreground">Tratamento não encontrado</h1>
+          <h1 className="text-2xl font-light text-foreground">Serviço não encontrado</h1>
           <a href="/" className="mt-5 inline-block text-sm underline">
             Voltar para a página inicial
           </a>

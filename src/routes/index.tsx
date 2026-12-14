@@ -142,7 +142,7 @@ function ProceduresStrip() {
   return (
     <section aria-label="Serviços do studio" className="border-b border-border">
       <Marquee
-        label="faixa de procedimentos"
+        label="faixa de serviços"
         durationSeconds={48}
         fadeEdges
         buttonClassName="top-1/2 right-3 -translate-y-1/2 sm:right-5"
@@ -207,7 +207,7 @@ function Gallery() {
           title="Resultados reais"
           className="reveal mb-10 md:mb-14"
         >
-          Registros de procedimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
+          Registros de atendimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
         </SectionHeading>
       </div>
       <div className="reveal-group">

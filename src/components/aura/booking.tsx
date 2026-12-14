@@ -23,12 +23,15 @@ import { TREATMENTS } from "./content";
 import { PillButton } from "./pill-button";
 
 const NO_PREFERENCE = "Ainda não sei — quero orientação";
+const NO_PROFESSIONAL_PREFERENCE = "Sem preferência";
 const PERIODS = ["Manhã", "Tarde", "Sábado"] as const;
+const PROFESSIONALS = ["Karly", "Cris", "Yasmin"] as const;
 
 export type BookingRequest = {
   name: string;
   phone: string;
   treatment: string;
+  professional: string;
   period: string;
   notes: string;
 };
@@ -43,6 +46,9 @@ export function buildWhatsAppUrl(request: BookingRequest) {
     `Período preferido: ${request.period}`,
   ];
   if (request.notes) lines.push(`Observações: ${request.notes}`);
+  if (request.professional !== NO_PROFESSIONAL_PREFERENCE) {
+    lines.push(`Profissional: ${request.professional}`);
+  }
   return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
@@ -61,12 +67,14 @@ const labelClass = "type-eyebrow text-muted-foreground";
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [treatment, setTreatment] = useState(NO_PREFERENCE);
+  const [professional, setProfessional] = useState(NO_PROFESSIONAL_PREFERENCE);
   const [period, setPeriod] = useState<string>(PERIODS[0]);
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [sentUrl, setSentUrl] = useState<string | null>(null);
 
   const openBooking = useCallback((preset?: string) => {
     setTreatment(preset ?? NO_PREFERENCE);
+    setProfessional(NO_PROFESSIONAL_PREFERENCE);
     setErrors({});
     setSentUrl(null);
     setOpen(true);
@@ -89,7 +97,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setErrors(nextErrors);
     if (nextErrors.name || nextErrors.phone) return;
 
-    const url = buildWhatsAppUrl({ name: name.slice(0, 100), phone, treatment, period, notes });
+    const url = buildWhatsAppUrl({
+      name: name.slice(0, 100),
+      phone,
+      treatment,
+      professional,
+      period,
+      notes,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
     setSentUrl(url);
   };
@@ -171,7 +186,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                     inputMode="tel"
                     autoComplete="tel"
                     maxLength={20}
-                    placeholder="(11) 90000-0000"
+                    placeholder="WhatsApp com DDD"
                     aria-invalid={errors.phone ? true : undefined}
                     aria-describedby={errors.phone ? "booking-phone-error" : undefined}
                     className={fieldClass}
@@ -185,7 +200,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="booking-treatment" className={labelClass}>
-                    Tratamento de interesse
+                    Serviço de interesse
                   </label>
                   <select
                     id="booking-treatment"
@@ -197,6 +212,27 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                     {TREATMENTS.map((item) => (
                       <option key={item.title} value={item.title}>
                         {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="booking-professional" className={labelClass}>
+                    Profissional (opcional)
+                  </label>
+                  <select
+                    id="booking-professional"
+                    value={professional}
+                    onChange={(event) => setProfessional(event.target.value)}
+                    className={cn(fieldClass, "cursor-pointer appearance-none pr-10")}
+                  >
+                    <option value={NO_PROFESSIONAL_PREFERENCE}>
+                      {NO_PROFESSIONAL_PREFERENCE}
+                    </option>
+                    {PROFESSIONALS.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
                       </option>
                     ))}
                   </select>

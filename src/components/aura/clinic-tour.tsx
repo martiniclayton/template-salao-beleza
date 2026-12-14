@@ -167,7 +167,7 @@ export function ClinicTour() {
               <PillButton variant="glass" onClick={() => openBooking()}>
                 Agendar horário
               </PillButton>
-              <a href="#procedimentos" className={pillButtonVariants({ variant: "outline" })}>
+              <a href="#servicos" className={pillButtonVariants({ variant: "outline" })}>
                 Conhecer serviços
               </a>
             </div>

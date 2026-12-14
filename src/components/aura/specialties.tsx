@@ -35,16 +35,16 @@ export function Specialties() {
   };
 
   return (
-    <section id="procedimentos" className="scroll-mt-24 py-16 md:py-24">
+    <section id="servicos" className="scroll-mt-24 py-16 md:py-24">
       <div className={CONTAINER}>
         <div className="reveal flex min-w-0 flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="ESPECIALIDADES" title="Cuidados para olhar, lábios e pele">
-            Cada serviço é planejado de acordo com o formato do seu rosto, a saúde dos fios e a textura da sua pele, com acabamento natural e elegante.
+          <SectionHeading eyebrow="SERVIÇOS" title="Beleza com propósito, técnica e sofisticação">
+            Serviços de sobrancelhas, cílios, lábios, pele e laser com acabamento natural.
           </SectionHeading>
 
           <div
             role="group"
-            aria-label="Filtrar tratamentos por categoria"
+            aria-label="Filtrar serviços por categoria"
             className="inline-flex shrink-0 self-start rounded-full border border-border bg-card p-1 md:self-auto"
           >
             {FILTERS.map((filter) => (
@@ -103,14 +103,11 @@ export function Specialties() {
                     {CLINIC.mostrarPrecos ? (
                       <div className="mt-2 flex flex-col gap-1 text-primary-foreground">
                         <span className="text-sm font-medium">{item.price}</span>
-                        <span className="text-xs text-primary-foreground/75">
-                          {CLINIC.parcelamento}
-                        </span>
                       </div>
                     ) : null}
                     <div className="mt-4">
                       <Link
-                        to="/tratamentos/$slug"
+                        to="/servicos/$slug"
                         params={{ slug: item.slug }}
                         className={cn(pillButtonVariants({ variant: "glass" }), "h-11 px-5")}
                       >

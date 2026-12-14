@@ -56,7 +56,7 @@ export function GoogleReviews() {
           <Stars className="[&>svg]:size-5" />
           <span className="type-small flex items-center gap-2 text-muted-foreground">
             <GoogleMark className="size-4 shrink-0" />
-            Avaliações no Google
+            {CLINIC.googleReviews.count} avaliações no Google
           </span>
         </div>
       </div>
@@ -69,7 +69,6 @@ export function GoogleReviews() {
         Ver avaliações no Google
       </a>
 
-      {/* Ao adaptar para o cliente, plugar aqui o widget ao vivo (ex.: Trustindex). */}
     </div>
   );
 }
