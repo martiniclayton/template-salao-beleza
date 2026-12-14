@@ -56,7 +56,11 @@ export function HeroVideo({
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className={cn("absolute inset-0 -z-20 size-full object-cover", className)}
+        className={cn(
+          "absolute inset-0 -z-20 size-full object-cover transition-opacity duration-500",
+          playing ? "opacity-100" : "opacity-0",
+          className,
+        )}
       />
       <button
         type="button"
