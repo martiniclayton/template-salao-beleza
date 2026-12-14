@@ -30,7 +30,7 @@ function EvaluationCondition() {
 
 function TreatmentCard({ treatment }: { treatment: Treatment }) {
   return (
-    <article className="group relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+    <article className="group relative isolate flex aspect-[4/5] h-full flex-col overflow-hidden rounded-[20px] bg-muted">
       <img
         src={treatment.image}
         alt={treatment.imageAlt}
@@ -38,18 +38,16 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
         className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
       <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
-      <div className="flex flex-col gap-2 p-6 text-primary-foreground">
-        {treatment.protocol ? (
-          <span className="type-eyebrow text-primary-foreground/80">{treatment.protocol}</span>
-        ) : null}
+      <div className="mt-auto flex flex-col gap-2 p-6 text-primary-foreground">
         <h3 className="type-title">{treatment.title}</h3>
+        <p className="type-small text-primary-foreground/85">{treatment.description}</p>
         {CLINIC.mostrarPrecos ? (
           <span className="text-sm font-medium">{treatment.price}</span>
         ) : null}
         <Link
-          to="/tratamentos/$slug"
+          to="/servicos/$slug"
           params={{ slug: treatment.slug }}
-          className={pillButtonVariants({ variant: "glass" }) + " mt-3 h-11 self-start px-5"}
+          className={pillButtonVariants({ variant: "glass" }) + " mt-2 h-11 self-start px-5"}
         >
           Saiba mais
           <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
@@ -82,18 +80,13 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             <div className="flex w-full flex-col gap-6 px-6 py-14 text-primary-foreground sm:px-10 sm:py-16 md:px-16">
               <Link
                 to="/"
-                hash="procedimentos"
+                hash="servicos"
                 className="type-small flex w-fit items-center gap-2 text-primary-foreground/85 hover:text-primary-foreground"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
-                Voltar aos tratamentos
+                Voltar aos serviços
               </Link>
               <div className="max-w-3xl">
-                {treatment.protocol ? (
-                  <span className="type-eyebrow inline-flex rounded-full border border-primary-foreground/30 px-4 py-2 text-primary-foreground/85">
-                    {treatment.protocol}
-                  </span>
-                ) : null}
                 <h1 className="type-display mt-5 text-primary-foreground">{treatment.title}</h1>
                 <p className="type-body mt-5 max-w-2xl text-primary-foreground/85">
                   {treatment.shortPhrase}
@@ -168,27 +161,6 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 ))}
               </ul>
             </div>
-            {treatment.contraindications ? (
-              <div className="reveal lg:col-span-7" style={revealDelay(120)}>
-                <SectionHeading
-                  eyebrow="Quando pode não ser indicado"
-                  title="Informe sua saúde na avaliação"
-                >
-                  Alguns fatores exigem cuidado adicional ou podem impedir a realização do
-                  protocolo.
-                </SectionHeading>
-                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                  {treatment.contraindications.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-[20px] border border-border p-5 text-foreground"
-                    >
-                      <span className="type-small">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
           </div>
         </section>
 
@@ -218,14 +190,10 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
         <section className="border-y border-border bg-card py-16 md:py-24">
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
             <div className="reveal lg:col-span-5">
-              <SectionHeading eyebrow="Sessões e duração" title="Um plano definido na avaliação">
-                A quantidade de sessões e a duração são definidas conforme o caso.
+              <SectionHeading eyebrow="Duração e cuidados" title="Informações para o atendimento">
+                A duração e os cuidados são confirmados no agendamento.
               </SectionHeading>
-              <dl className="mt-8 grid grid-cols-2 gap-4">
-                <div className="rounded-[20px] border border-border p-5">
-                  <dt className="type-eyebrow text-muted-foreground">Sessões</dt>
-                  <dd className="type-title mt-3">{treatment.sessions}</dd>
-                </div>
+              <dl className="mt-8">
                 <div className="rounded-[20px] border border-border p-5">
                   <dt className="type-eyebrow text-muted-foreground">Duração</dt>
                   <dd className="type-title mt-3">{treatment.duration}</dd>
@@ -265,9 +233,8 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             <div className={CONTAINER}>
               <div className="reveal flex flex-col gap-6 rounded-[20px] border border-border bg-card p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <span className="type-eyebrow text-muted-foreground">Faixa de preço</span>
+                  <span className="type-eyebrow text-muted-foreground">Valores</span>
                   <p className="type-headline mt-4 text-foreground">{treatment.price}</p>
-                  <p className="type-small mt-3 text-muted-foreground">{CLINIC.parcelamento}</p>
                 </div>
                 <p className="type-small max-w-lg text-muted-foreground">
                   O valor final depende da avaliação.
@@ -309,7 +276,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
         <section className="border-y border-border bg-card py-16 md:py-24">
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
             <div className="reveal lg:col-span-5">
-              <SectionHeading eyebrow="Dúvidas frequentes" title="Sobre este tratamento">
+              <SectionHeading eyebrow="Dúvidas frequentes" title="Sobre este serviço">
                 Informações gerais para apoiar sua conversa com a equipe.
               </SectionHeading>
             </div>
@@ -337,15 +304,19 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
         <section className="py-16 md:py-24">
           <div className={CONTAINER}>
             <SectionHeading
-              eyebrow="Outros tratamentos"
-              title="Conheça outras especialidades"
+              eyebrow="Outros serviços"
+              title="Conheça outros serviços"
               className="reveal"
             >
-              Explore cuidados faciais e corporais com o mesmo padrão de avaliação.
+              Explore opções de sobrancelhas, cílios, lábios, pele e laser.
             </SectionHeading>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
               {others.map((item, index) => (
-                <div key={item.slug} className="reveal" style={revealDelay(index * 80)}>
+                <div
+                  key={item.slug}
+                  className="reveal h-full"
+                  style={revealDelay(index * 80)}
+                >
                   <TreatmentCard treatment={item} />
                 </div>
               ))}

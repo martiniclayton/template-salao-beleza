@@ -1,4 +1,4 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Instagram, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -27,10 +27,7 @@ const LINK =
 /** Address, hours and contact next to an embedded Google map. */
 export function Location() {
   return (
-    <section
-      id="localizacao"
-      className="scroll-mt-24 border-t border-border bg-card py-16 md:py-24"
-    >
+    <section id="localizacao" className="scroll-mt-4 border-t border-border bg-card py-12 md:py-16">
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-8 lg:col-span-5">
           <SectionHeading eyebrow="Localização" title="Onde estamos">
@@ -43,6 +40,19 @@ export function Location() {
               title="Endereço"
             >
               <span>{LOCATION.fullAddress}</span>
+            </Row>
+            <Row
+              icon={<Instagram className="size-4" strokeWidth={1.5} aria-hidden="true" />}
+              title="Instagram"
+            >
+              <a
+                href={CLINIC.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                @{CLINIC.instagramUser}
+              </a>
             </Row>
             <Row
               icon={<Clock className="size-4" strokeWidth={1.5} aria-hidden="true" />}
@@ -63,7 +73,7 @@ export function Location() {
                 Telefone: {CLINIC.phone}
               </a>
               <a
-                href={`https://wa.me/${CLINIC.whatsappNumber}`}
+                href={CLINIC.whatsappHomeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={LINK}

@@ -54,16 +54,13 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a
             href="/"
-            className="flex w-fit items-center focus-visible:outline-hidden focus-visible:underline"
+            aria-label={CLINIC.name}
+            className="flex w-fit flex-col leading-none focus-visible:outline-hidden focus-visible:underline"
           >
-            <img
-              src="/media/aura-logo.svg"
-              alt={CLINIC.name}
-              className={cn(
-                "h-8 w-auto max-w-[140px] transition-[filter] duration-300",
-                !solid && "brightness-0 invert",
-              )}
-            />
+            <span className="text-[0.8125rem] font-semibold tracking-[0.16em]">STUDIO AURA</span>
+            <span className="mt-1 whitespace-nowrap text-[0.5625rem] font-medium tracking-[0.18em] opacity-75">
+              BELEZA &amp; ESTÉTICA
+            </span>
           </a>
 
           <nav aria-label="Navegação principal" className="hidden xl:block">

@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import { useBooking } from "./booking";
 import { DOCTOR } from "./content";
 import { PillButton } from "./pill-button";
-import { CountUp, revealDelay } from "./reveal";
+import { revealDelay } from "./reveal";
 import { CONTAINER } from "./section-heading";
 
 /** "Quem cuida de você": the doctor's photo, credentials and headline numbers. */
@@ -11,7 +11,7 @@ export function Doctor() {
   const { openBooking } = useBooking();
 
   return (
-    <section id="quem-cuida" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
+    <section id="quem-cuida" className="scroll-mt-4 border-y border-border bg-card py-12 md:py-16">
       <div className={`${CONTAINER} grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-4 lg:col-span-5">
           <span className="type-eyebrow text-muted-foreground lg:hidden">Quem cuida de você</span>
@@ -40,21 +40,8 @@ export function Doctor() {
             <p className="type-body text-muted-foreground">{DOCTOR.bio}</p>
           </div>
 
-          <dl className="grid max-w-xl min-w-0 grid-cols-2 items-start gap-6 border-y border-border py-6">
-            {DOCTOR.stats.map((stat) => (
-              <div key={stat.label} className="flex min-w-0 flex-col items-start gap-1.5">
-                <dt className="type-small min-w-0 break-words text-muted-foreground">
-                  {stat.label}
-                </dt>
-                <dd className="order-first min-w-0 break-words text-[clamp(2rem,1.6rem+1.6vw,3rem)] leading-none font-light tracking-tight text-foreground">
-                  <CountUp value={stat.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
-
           <div className="flex max-w-xl flex-col gap-4">
-            <h3 className="type-eyebrow text-muted-foreground">Formação e especializações</h3>
+            <h3 className="type-eyebrow text-muted-foreground">Equipe</h3>
             <ul className="flex flex-col gap-3">
               {DOCTOR.credentials.map((item) => (
                 <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">

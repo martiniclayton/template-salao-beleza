@@ -106,7 +106,10 @@ function BookButton({
 function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
+      <div
+        className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-cover bg-center sm:h-[calc(100svh-2.5rem)]"
+        style={{ backgroundImage: "url('/media/hero-poster.jpg')" }}
+      >
         <HeroVideo
           src="/media/hero.mp4"
           poster="/media/hero-poster.jpg"
@@ -142,7 +145,7 @@ function ProceduresStrip() {
   return (
     <section aria-label="Serviços do studio" className="border-b border-border">
       <Marquee
-        label="faixa de procedimentos"
+        label="faixa de serviços"
         durationSeconds={48}
         fadeEdges
         buttonClassName="top-1/2 right-3 -translate-y-1/2 sm:right-5"
@@ -167,7 +170,7 @@ function ProceduresStrip() {
 
 function Results() {
   return (
-    <section id="resultados" className="scroll-mt-24 py-16 md:py-24">
+    <section id="resultados" className="scroll-mt-4 py-12 md:py-16">
       <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <SectionHeading
           eyebrow="ANTES E DEPOIS"
@@ -183,7 +186,6 @@ function Results() {
             afterSrc="/media/resultado-depois-novo.jpeg"
             beforeAlt="Antes do realce de sobrancelhas e cílios"
             afterAlt="Depois do realce de sobrancelhas e cílios"
-            aspectRatio="video"
           />
           <p className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
             Comparação ilustrativa de realce de sobrancelhas e cílios. Cada atendimento é adaptado ao seu rosto e os resultados variam de pessoa para pessoa.
@@ -199,7 +201,7 @@ function Gallery() {
     <section
       id="resultados-reais"
       aria-label="Resultados reais"
-      className="scroll-mt-24 pb-16 md:pb-24"
+      className="scroll-mt-4 pb-12 md:pb-16"
     >
       <div className={CONTAINER}>
         <SectionHeading
@@ -207,7 +209,7 @@ function Gallery() {
           title="Resultados reais"
           className="reveal mb-10 md:mb-14"
         >
-          Registros de procedimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
+          Registros de atendimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
         </SectionHeading>
       </div>
       <div className="reveal-group">
@@ -247,7 +249,7 @@ function Gallery() {
 
 function HowItWorks() {
   return (
-    <section id="clinica" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
+    <section id="clinica" className="scroll-mt-4 border-y border-border bg-card py-12 md:py-16">
       <div className={CONTAINER}>
         <SectionHeading
           eyebrow="COMO FUNCIONA"
@@ -299,7 +301,7 @@ function QuoteBanner() {
 
 function Faq() {
   return (
-    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
+    <section id="faq" className="scroll-mt-4 py-12 md:py-16">
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
           <SectionHeading eyebrow="DÚVIDAS FREQUENTES" title="Perguntas e respostas">

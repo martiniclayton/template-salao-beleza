@@ -31,7 +31,7 @@ function PrivacyRoute() {
           {
             title: "Dados coletados",
             paragraphs: [
-              "O formulário de agendamento coleta nome, WhatsApp, tratamento de interesse e mensagem opcional. Esses dados são informados voluntariamente por você.",
+              "O formulário de agendamento coleta nome, WhatsApp, serviço de interesse, profissional preferido e mensagem opcional. Esses dados são informados voluntariamente por você.",
             ],
           },
           {
@@ -49,13 +49,13 @@ function PrivacyRoute() {
           {
             title: "Direitos do titular",
             paragraphs: [
-              "Você pode solicitar confirmação de tratamento, acesso, correção, atualização ou exclusão dos dados, quando aplicável, além de outras informações previstas na LGPD.",
+              "Você pode solicitar confirmação de atendimento, acesso, correção, atualização ou exclusão dos dados, quando aplicável, além de outras informações previstas na LGPD.",
             ],
           },
           {
             title: "Contato",
             paragraphs: [
-              `Para exercer direitos ou tirar dúvidas sobre privacidade, entre em contato pelo e-mail ${CLINIC.email}.`,
+              `Para exercer direitos ou tirar dúvidas sobre privacidade, entre em contato pelo WhatsApp ${CLINIC.phone}.`,
             ],
           },
         ]}
