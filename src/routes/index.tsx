@@ -106,7 +106,10 @@ function BookButton({
 function Hero() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
+      <div
+        className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-cover bg-center sm:h-[calc(100svh-2.5rem)]"
+        style={{ backgroundImage: "url('/media/hero-poster.jpg')" }}
+      >
         <HeroVideo
           src="/media/hero.mp4"
           poster="/media/hero-poster.jpg"
