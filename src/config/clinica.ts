@@ -238,14 +238,14 @@ export const TREATMENT_DATA: readonly Treatment[] = [
     title: "Extensão de Cílios — fio a fio, volume brasileiro e fox eyes",
     category: "sobrancelhas-cilios",
     description:
-      "Extensão de cílios com técnicas fio a fio, volume brasileiro, fox eyes e efeito híbrido/Serena.",
+      "Extensão de cílios com técnicas fio a fio, volume brasileiro, fox eyes e efeito híbrido.",
     image: "/media/duo-lash.jpeg",
     imageAlt: "Extensão de cílios com acabamento personalizado",
     shortPhrase:
       "Volume e alongamento personalizados em fio a fio, volume brasileiro, fox eyes ou efeito híbrido.",
     whatIs: [
       "A extensão de cílios adiciona fios leves para criar alongamento, volume e definição conforme o formato dos olhos.",
-      "A técnica é escolhida entre fio a fio, volume brasileiro, fox eyes ou efeito híbrido/Serena.",
+      "A técnica é escolhida entre fio a fio, volume brasileiro, fox eyes ou efeito híbrido.",
     ],
     indications: [
       "Quem deseja mais volume ou alongamento nos cílios.",
@@ -272,7 +272,7 @@ export const TREATMENT_DATA: readonly Treatment[] = [
       {
         question: "Quais técnicas estão disponíveis?",
         answer:
-          "Fio a fio, volume brasileiro, fox eyes e efeito híbrido/Serena.",
+          "Fio a fio, volume brasileiro, fox eyes e efeito híbrido.",
       },
       {
         question: "Qual técnica é ideal para mim?",
@@ -407,7 +407,7 @@ export const LOCATION = {
 } as const;
 
 export function mapsEmbedUrl() {
-  return `https://www.google.com/maps?q=${encodeURIComponent(LOCATION.mapsQuery)}&z=16&output=embed`;
+  return "https://www.google.com/maps?q=-23.562217,-46.655426&z=16&output=embed";
 }
 
 export function mapsDirectionsUrl() {

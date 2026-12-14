@@ -95,7 +95,7 @@ export function Specialties() {
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
-                  <div className="mt-auto flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
+                  <div className="mt-auto grid min-w-0 max-w-full grid-cols-1 grid-rows-[2.8em] gap-2 p-6 text-primary-foreground sm:p-7">
                     <h3 className="type-title min-w-0 break-words">{item.title}</h3>
                     <p className="type-small min-w-0 break-words text-primary-foreground/85">
                       {item.description}

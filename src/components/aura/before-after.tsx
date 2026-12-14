@@ -18,7 +18,8 @@ export function BeforeAfter({
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const touchedRef = useRef(false);
-  const imageClassName = "absolute inset-0 h-full w-full object-cover object-[50%_42%]";
+  const imageClassName =
+    "absolute inset-0 h-full w-full scale-[1.12] object-cover object-center";
 
   // Hint that the handle is draggable: one soft sway the first time the
   // comparison is on screen, dropped as soon as the visitor uses it.
@@ -81,7 +82,7 @@ export function BeforeAfter({
     <div
       ref={frameRef}
       data-testid="before-after"
-      className="relative aspect-[3/4] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none"
+      className="relative aspect-[4/3] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none sm:aspect-[16/10]"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => setDragging(false)}
