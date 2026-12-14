@@ -1,4 +1,4 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Instagram, MapPin, Navigation, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -40,6 +40,19 @@ export function Location() {
               title="Endereço"
             >
               <span>{LOCATION.fullAddress}</span>
+            </Row>
+            <Row
+              icon={<Instagram className="size-4" strokeWidth={1.5} aria-hidden="true" />}
+              title="Instagram"
+            >
+              <a
+                href={CLINIC.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                @{CLINIC.instagramUser}
+              </a>
             </Row>
             <Row
               icon={<Clock className="size-4" strokeWidth={1.5} aria-hidden="true" />}

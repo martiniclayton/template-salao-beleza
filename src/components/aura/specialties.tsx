@@ -78,10 +78,10 @@ export function Specialties() {
             >
               {/* Scroll reveal on the <li>; this wrapper replays when the filter changes */}
               <div
-                className="animate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full fill-mode-both duration-700 ease-calm"
+                className="animate-in fade-in-0 slide-in-from-bottom-3 h-full min-w-0 w-full max-w-full fill-mode-both duration-700 ease-calm"
                 style={{ animationDelay: `${index * 60}ms` }}
               >
-                <article className="group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+                <article className="group relative isolate flex aspect-[4/5] h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[20px] bg-muted">
                   <img
                     src={item.image}
                     alt={item.imageAlt}
@@ -95,17 +95,17 @@ export function Specialties() {
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
                     {CATEGORY_LABEL[item.category]}
                   </span>
-                  <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
+                  <div className="mt-auto flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                     <h3 className="type-title min-w-0 break-words">{item.title}</h3>
                     <p className="type-small min-w-0 break-words text-primary-foreground/85">
                       {item.description}
                     </p>
                     {CLINIC.mostrarPrecos ? (
-                      <div className="mt-2 flex flex-col gap-1 text-primary-foreground">
+                      <div className="flex flex-col text-primary-foreground">
                         <span className="text-sm font-medium">{item.price}</span>
                       </div>
                     ) : null}
-                    <div className="mt-4">
+                    <div className="mt-2">
                       <Link
                         to="/servicos/$slug"
                         params={{ slug: item.slug }}

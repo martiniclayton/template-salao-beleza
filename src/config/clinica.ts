@@ -1,5 +1,5 @@
-const whatsappNumber = "5585992301783";
-const instagramUser = "karlyfreitasbeauty";
+const whatsappNumber = "5511999990000";
+const instagramUser = "studioaura";
 
 export type TreatmentCategory = "sobrancelhas-cilios" | "labios-pele";
 
@@ -28,24 +28,26 @@ export type Treatment = {
 };
 
 export const CLINIC = {
-  name: "Karly Freitas Beauty Clinic & Academy",
-  phone: "+55 85 99230-1783",
+  name: "STUDIO AURA — Beleza & Estética",
+  phone: "(11) 99999-0000",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappNumber,
   whatsappHomeUrl:
-    "https://wa.me/5585992301783?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.",
+    "https://wa.me/5511999990000?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.",
   instagramUser,
   instagramUrl: `https://www.instagram.com/${instagramUser}/`,
-  hours: "Terça a sexta, 9h às 18h · Sábado, 9h às 16h",
+  email: "contato@studioaura.com.br",
+  hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 17h",
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Karly+Freitas+Beauty+Clinic+%26+Academy",
+    "https://www.google.com/maps/search/?api=1&query=STUDIO+AURA+Beleza+Est%C3%A9tica",
   avaliacaoGratuita: false,
-  avaliacaoTexto: "Agende seu horário pelo WhatsApp",
+  avaliacaoTexto:
+    "Agende seu horário pelo WhatsApp — atendimento com hora marcada",
   mostrarPrecos: true,
   googleReviews: {
     rating: "5,0",
     stars: 5,
-    count: 9,
+    count: 128,
   },
   technologies: [
     {
@@ -393,14 +395,14 @@ export const TREATMENT_DATA: readonly Treatment[] = [
 ] as const;
 
 export const LOCATION = {
-  street: "Rua Torres Câmara, 280, Loja 01",
-  district: "Aldeota",
-  zip: "Fortaleza/CE",
-  fullAddress: "Rua Torres Câmara, 280, Loja 01, Aldeota, Fortaleza/CE",
-  mapsQuery: "Rua Torres Câmara, 280, Loja 01, Aldeota, Fortaleza/CE",
+  street: "Av. Paulista, 1000",
+  district: "Bela Vista",
+  zip: "São Paulo/SP, CEP 01310-100",
+  fullAddress: "Av. Paulista, 1000, Bela Vista, São Paulo/SP, CEP 01310-100",
+  mapsQuery: "Av. Paulista, 1000, Bela Vista, São Paulo/SP, CEP 01310-100",
   hours: [
-    { days: "Terça a sexta", time: "9h às 18h" },
-    { days: "Sábado", time: "9h às 16h" },
+    { days: "Segunda a sexta", time: "9h às 19h" },
+    { days: "Sábado", time: "9h às 17h" },
   ],
 } as const;
 

@@ -30,7 +30,7 @@ function EvaluationCondition() {
 
 function TreatmentCard({ treatment }: { treatment: Treatment }) {
   return (
-    <article className="group relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+    <article className="group relative isolate flex aspect-[4/5] h-full flex-col overflow-hidden rounded-[20px] bg-muted">
       <img
         src={treatment.image}
         alt={treatment.imageAlt}
@@ -38,15 +38,16 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
         className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
       <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
-      <div className="flex flex-col gap-2 p-6 text-primary-foreground">
+      <div className="mt-auto flex flex-col gap-2 p-6 text-primary-foreground">
         <h3 className="type-title">{treatment.title}</h3>
+        <p className="type-small text-primary-foreground/85">{treatment.description}</p>
         {CLINIC.mostrarPrecos ? (
           <span className="text-sm font-medium">{treatment.price}</span>
         ) : null}
         <Link
           to="/servicos/$slug"
           params={{ slug: treatment.slug }}
-          className={pillButtonVariants({ variant: "glass" }) + " mt-3 h-11 self-start px-5"}
+          className={pillButtonVariants({ variant: "glass" }) + " mt-2 h-11 self-start px-5"}
         >
           Saiba mais
           <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
@@ -311,7 +312,11 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             </SectionHeading>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
               {others.map((item, index) => (
-                <div key={item.slug} className="reveal" style={revealDelay(index * 80)}>
+                <div
+                  key={item.slug}
+                  className="reveal h-full"
+                  style={revealDelay(index * 80)}
+                >
                   <TreatmentCard treatment={item} />
                 </div>
               ))}

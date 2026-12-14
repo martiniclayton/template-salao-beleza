@@ -49,7 +49,7 @@ function PrivacyRoute() {
           {
             title: "Direitos do titular",
             paragraphs: [
-              "Você pode solicitar confirmação de tratamento, acesso, correção, atualização ou exclusão dos dados, quando aplicável, além de outras informações previstas na LGPD.",
+              "Você pode solicitar confirmação de atendimento, acesso, correção, atualização ou exclusão dos dados, quando aplicável, além de outras informações previstas na LGPD.",
             ],
           },
           {

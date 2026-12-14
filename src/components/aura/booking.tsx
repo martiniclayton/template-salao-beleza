@@ -25,7 +25,7 @@ import { PillButton } from "./pill-button";
 const NO_PREFERENCE = "Ainda não sei — quero orientação";
 const NO_PROFESSIONAL_PREFERENCE = "Sem preferência";
 const PERIODS = ["Manhã", "Tarde", "Sábado"] as const;
-const PROFESSIONALS = ["Karly", "Cris", "Yasmin"] as const;
+const PROFESSIONALS = ["Ana Paula", "Juliana", "Mariana"] as const;
 
 export type BookingRequest = {
   name: string;

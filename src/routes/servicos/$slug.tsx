@@ -9,7 +9,7 @@ export const Route = createFileRoute("/servicos/$slug")({
   head: ({ params }) => {
     const treatment = TREATMENT_DATA.find((item) => item.slug === params.slug);
     const title = treatment
-      ? `${treatment.title} em Fortaleza | ${CLINIC.name}`
+      ? `${treatment.title} | ${CLINIC.name}`
       : `Serviço | ${CLINIC.name}`;
     const description = treatment
       ? `${treatment.shortPhrase} Agendamento personalizado na ${CLINIC.name}.`

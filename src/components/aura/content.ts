@@ -110,17 +110,38 @@ export const RESULTS_GALLERY = [
 ] as const;
 
 export const DOCTOR = {
-  name: "Karly Freitas",
-  specialty: "Fundadora e especialista",
-  registration: "",
+  name: "Ana Paula",
+  specialty: "Fundadora e especialista em nanopigmentação",
+  registration: "Atendimento personalizado e orientação individual",
   photo: "/media/especialista.jpeg",
-  bio: "Karly Freitas conduz a Beauty Clinic & Academy com foco em técnica, sofisticação e resultados naturais.",
+  bio: "Ana Paula conduz o Studio Aura com foco em técnica, sofisticação e resultados naturais.",
   stats: [],
   credentials: [
-    "Cris — designer de sobrancelhas",
-    "Yasmin Almeida — lash designer, cílios, brow e lash lifting",
+    "Juliana — designer de sobrancelhas. Especialista em desenho, alinhamento e harmonia para cada formato de rosto.",
+    "Mariana — lash designer. Cuida de cílios naturais e alongamentos com técnicas personalizadas.",
   ],
 } as const;
+
+export const REVIEWS = [
+  {
+    name: "Camila R.",
+    service: "Nanofios",
+    date: "12/10/2026",
+    text: "A análise foi muito cuidadosa e o resultado ficou leve, natural e exatamente como eu queria.",
+  },
+  {
+    name: "Beatriz L.",
+    service: "Lash Lifting",
+    date: "05/10/2026",
+    text: "Meu olhar ficou mais aberto e definido. O atendimento foi tranquilo e todas as orientações foram claras.",
+  },
+  {
+    name: "Fernanda S.",
+    service: "Nanopigmentação Labial",
+    date: "28/09/2026",
+    text: "A cor foi escolhida com muita atenção ao meu tom de pele. O acabamento ficou suave e muito bonito.",
+  },
+] as const;
 
 export const CLINIC_PHOTOS = [
   {

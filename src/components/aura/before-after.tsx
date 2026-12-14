@@ -8,13 +8,11 @@ export function BeforeAfter({
   afterSrc,
   beforeAlt,
   afterAlt,
-  aspectRatio = "natural",
 }: {
   beforeSrc: string;
   afterSrc: string;
   beforeAlt: string;
   afterAlt: string;
-  aspectRatio?: "natural" | "video";
 }) {
   const [position, setPosition] = useState(50);
   const [dragging, setDragging] = useState(false);
@@ -83,7 +81,7 @@ export function BeforeAfter({
     <div
       ref={frameRef}
       data-testid="before-after"
-      className={`relative w-full ${aspectRatio === "video" ? "aspect-video" : "aspect-[4/3]"} cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none`}
+      className="relative aspect-[3/4] w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => setDragging(false)}

@@ -183,7 +183,6 @@ function Results() {
             afterSrc="/media/resultado-depois-novo.jpeg"
             beforeAlt="Antes do realce de sobrancelhas e cílios"
             afterAlt="Depois do realce de sobrancelhas e cílios"
-            aspectRatio="video"
           />
           <p className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
             Comparação ilustrativa de realce de sobrancelhas e cílios. Cada atendimento é adaptado ao seu rosto e os resultados variam de pessoa para pessoa.
