@@ -19,7 +19,7 @@ export function BeforeAfter({
   const frameRef = useRef<HTMLDivElement>(null);
   const touchedRef = useRef(false);
   const imageClassName =
-    "absolute inset-0 h-full w-full scale-[1.12] object-cover object-center";
+    "absolute inset-0 h-full w-full scale-[1.15] object-cover object-center";
 
   // Hint that the handle is draggable: one soft sway the first time the
   // comparison is on screen, dropped as soon as the visitor uses it.
