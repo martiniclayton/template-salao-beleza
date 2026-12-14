@@ -60,7 +60,7 @@ export function ClinicTour() {
     setLightbox((value) => (value === null ? value : (value + delta + TOTAL) % TOTAL));
 
   return (
-    <section id="conheca" className="scroll-mt-24 pt-16 pb-8 md:pt-24 md:pb-12">
+    <section id="conheca" className="scroll-mt-4 pt-12 pb-6 md:pt-16 md:pb-8">
       <div className={CONTAINER}>
         <SectionHeading eyebrow="NOSSO ESPAÇO" title="Conheça o studio" className="reveal">
           Um ambiente acolhedor, organizado e tranquilo, pensado para você relaxar do início ao fim do atendimento.
@@ -154,7 +154,7 @@ export function ClinicTour() {
 
         <div
           id="sobre-clinica"
-          className="reveal scroll-mt-24 mt-14 grid gap-10 border-t border-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"
+          className="reveal scroll-mt-4 mt-14 grid gap-10 border-t border-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"
         >
           <div className="flex flex-col gap-5">
             <h3 className="type-headline text-foreground">

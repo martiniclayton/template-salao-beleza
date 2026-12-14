@@ -32,6 +32,8 @@ export const CLINIC = {
   phone: "+55 85 99230-1783",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappNumber,
+  whatsappHomeUrl:
+    "https://wa.me/5585992301783?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio.",
   instagramUser,
   instagramUrl: `https://www.instagram.com/${instagramUser}/`,
   hours: "Terça a sexta, 9h às 18h · Sábado, 9h às 16h",

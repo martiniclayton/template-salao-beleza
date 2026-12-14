@@ -35,7 +35,7 @@ export function Specialties() {
   };
 
   return (
-    <section id="servicos" className="scroll-mt-24 py-16 md:py-24">
+    <section id="servicos" className="scroll-mt-4 py-12 md:py-16">
       <div className={CONTAINER}>
         <div className="reveal flex min-w-0 flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow="SERVIÇOS" title="Beleza com propósito, técnica e sofisticação">

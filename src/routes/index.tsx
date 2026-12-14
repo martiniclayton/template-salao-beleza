@@ -167,7 +167,7 @@ function ProceduresStrip() {
 
 function Results() {
   return (
-    <section id="resultados" className="scroll-mt-24 py-16 md:py-24">
+    <section id="resultados" className="scroll-mt-4 py-12 md:py-16">
       <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <SectionHeading
           eyebrow="ANTES E DEPOIS"
@@ -199,7 +199,7 @@ function Gallery() {
     <section
       id="resultados-reais"
       aria-label="Resultados reais"
-      className="scroll-mt-24 pb-16 md:pb-24"
+      className="scroll-mt-4 pb-12 md:pb-16"
     >
       <div className={CONTAINER}>
         <SectionHeading
@@ -247,7 +247,7 @@ function Gallery() {
 
 function HowItWorks() {
   return (
-    <section id="clinica" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
+    <section id="clinica" className="scroll-mt-4 border-y border-border bg-card py-12 md:py-16">
       <div className={CONTAINER}>
         <SectionHeading
           eyebrow="COMO FUNCIONA"
@@ -299,7 +299,7 @@ function QuoteBanner() {
 
 function Faq() {
   return (
-    <section id="faq" className="scroll-mt-24 py-16 md:py-24">
+    <section id="faq" className="scroll-mt-4 py-12 md:py-16">
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
           <SectionHeading eyebrow="DÚVIDAS FREQUENTES" title="Perguntas e respostas">

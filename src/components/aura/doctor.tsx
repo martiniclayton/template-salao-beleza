@@ -11,7 +11,7 @@ export function Doctor() {
   const { openBooking } = useBooking();
 
   return (
-    <section id="quem-cuida" className="scroll-mt-24 border-y border-border bg-card py-16 md:py-24">
+    <section id="quem-cuida" className="scroll-mt-4 border-y border-border bg-card py-12 md:py-16">
       <div className={`${CONTAINER} grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-4 lg:col-span-5">
           <span className="type-eyebrow text-muted-foreground lg:hidden">Quem cuida de você</span>

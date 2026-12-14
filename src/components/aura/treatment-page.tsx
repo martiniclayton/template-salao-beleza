@@ -232,7 +232,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             <div className={CONTAINER}>
               <div className="reveal flex flex-col gap-6 rounded-[20px] border border-border bg-card p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <span className="type-eyebrow text-muted-foreground">Faixa de preço</span>
+                  <span className="type-eyebrow text-muted-foreground">Valores</span>
                   <p className="type-headline mt-4 text-foreground">{treatment.price}</p>
                 </div>
                 <p className="type-small max-w-lg text-muted-foreground">

@@ -20,10 +20,7 @@ export function BeforeAfter({
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const touchedRef = useRef(false);
-  const imageClassName =
-    aspectRatio === "video"
-      ? "absolute inset-0 h-full w-full object-cover object-center"
-      : "relative block h-auto w-full object-contain";
+  const imageClassName = "absolute inset-0 h-full w-full object-cover object-[50%_42%]";
 
   // Hint that the handle is draggable: one soft sway the first time the
   // comparison is on screen, dropped as soon as the visitor uses it.
@@ -86,7 +83,7 @@ export function BeforeAfter({
     <div
       ref={frameRef}
       data-testid="before-after"
-      className={`relative w-full ${aspectRatio === "video" ? "aspect-video" : ""} cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none`}
+      className={`relative w-full ${aspectRatio === "video" ? "aspect-video" : "aspect-[4/3]"} cursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] bg-muted select-none`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={() => setDragging(false)}
@@ -112,18 +109,14 @@ export function BeforeAfter({
           draggable={false}
           width={768}
           height={1024}
-          className={
-            aspectRatio === "video"
-              ? "absolute inset-0 h-full w-full object-cover object-center"
-              : "absolute inset-0 h-full w-full object-contain"
-          }
+          className={imageClassName}
         />
       </div>
 
-      <span className="type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full bg-card/80 px-3 py-1.5 text-foreground backdrop-blur-md">
+      <span className="type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-foreground shadow-sm backdrop-blur-md">
         Antes
       </span>
-      <span className="type-eyebrow pointer-events-none absolute top-4 right-4 rounded-full bg-card/80 px-3 py-1.5 text-foreground backdrop-blur-md">
+      <span className="type-eyebrow pointer-events-none absolute top-4 right-4 rounded-full border border-border/70 bg-card/95 px-3 py-1.5 text-foreground shadow-sm backdrop-blur-md">
         Depois
       </span>
 

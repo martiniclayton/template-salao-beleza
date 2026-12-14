@@ -57,11 +57,9 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
             aria-label={CLINIC.name}
             className="flex w-fit flex-col leading-none focus-visible:outline-hidden focus-visible:underline"
           >
-            <span className="text-[0.8125rem] font-semibold tracking-[0.16em]">
-              KARLY FREITAS
-            </span>
-            <span className="mt-1 text-[0.625rem] font-medium tracking-[0.22em] opacity-75">
-              BEAUTY CLINIC
+            <span className="text-[0.8125rem] font-semibold tracking-[0.16em]">KARLY FREITAS</span>
+            <span className="mt-1 whitespace-nowrap text-[0.5625rem] font-medium tracking-[0.18em] opacity-75">
+              BEAUTY CLINIC &amp; ACADEMY
             </span>
           </a>
 
