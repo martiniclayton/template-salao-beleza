@@ -1,5 +1,6 @@
 import { REVIEWS } from "./content";
 import { GoogleReviews, Stars } from "./google-reviews";
+import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 export function Testimonials() {
@@ -15,10 +16,11 @@ export function Testimonials() {
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3 md:mt-14">
-          {REVIEWS.map((review) => (
+          {REVIEWS.map((review, index) => (
             <article
               key={`${review.name}-${review.date}`}
-              className="reveal flex flex-col gap-5 rounded-[20px] border border-border bg-background p-6"
+              className="aura-card reveal flex flex-col gap-5 rounded-[20px] border border-border bg-background p-6"
+              style={revealDelay(index * 80)}
             >
               <Stars />
               <p className="type-body text-muted-foreground">{review.text}</p>

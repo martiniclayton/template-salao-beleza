@@ -1,5 +1,6 @@
 import { CLINIC } from "@/config/clinica";
 
+import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 export function Technologies() {
@@ -14,15 +15,16 @@ export function Technologies() {
           title="Precisão e ativos pensados para cada detalhe"
           className="reveal"
         >
-          Técnicas atualizadas, pigmentos e produtos selecionados para entregar acabamento natural, segurança e durabilidade.
+          Técnicas atualizadas, pigmentos e produtos selecionados para entregar acabamento natural,
+          segurança e durabilidade.
         </SectionHeading>
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {CLINIC.technologies.map((technology, index) => (
             <li
               key={technology.name}
-              className="reveal rounded-[20px] border border-border bg-background p-6"
-              style={{ transitionDelay: `${index * 80}ms` }}
+              className="aura-card reveal rounded-[20px] border border-border bg-background p-6"
+              style={revealDelay(index * 80)}
             >
               <span className="type-eyebrow text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
@@ -32,7 +34,6 @@ export function Technologies() {
             </li>
           ))}
         </ul>
-
       </div>
     </section>
   );

@@ -63,7 +63,8 @@ export function ClinicTour() {
     <section id="conheca" className="scroll-mt-4 pt-12 pb-6 md:pt-16 md:pb-8">
       <div className={CONTAINER}>
         <SectionHeading eyebrow="NOSSO ESPAÇO" title="Conheça o studio" className="reveal">
-          Um ambiente acolhedor, organizado e tranquilo, pensado para você relaxar do início ao fim do atendimento.
+          Um ambiente acolhedor, organizado e tranquilo, pensado para você relaxar do início ao fim
+          do atendimento.
         </SectionHeading>
 
         <div className="reveal-group relative mt-10 md:mt-14">
@@ -77,13 +78,13 @@ export function ClinicTour() {
               <li
                 key={photo.src}
                 className="reveal-mask shrink-0 basis-[84%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
-                style={revealDelay(Math.min(index, 3) * 90)}
+                style={revealDelay(Math.min(index, 3) * 80)}
               >
                 <button
                   type="button"
                   onClick={() => setLightbox(index)}
                   aria-label={`Ampliar foto: ${photo.caption}`}
-                  className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="aura-zoom group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <img
                     src={photo.src}
@@ -91,7 +92,7 @@ export function ClinicTour() {
                     loading="lazy"
                     width={1600}
                     height={1200}
-                    className="size-full object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
+                    className="aura-card-img size-full object-cover"
                   />
                   <span className="absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md">
                     {photo.caption}
@@ -136,7 +137,7 @@ export function ClinicTour() {
                   "block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg bg-muted transition-opacity duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-20",
                   active === index
                     ? "opacity-100 ring-2 ring-primary ring-offset-2 ring-offset-background"
-                    : "opacity-55 hover:opacity-100",
+                    : "opacity-55 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100",
                 )}
               >
                 <img
@@ -161,7 +162,9 @@ export function ClinicTour() {
               Beleza natural com técnica, escuta e sem pressa
             </h3>
             <p className="type-body text-muted-foreground">
-              Cada atendimento começa ouvindo você com atenção, analisando seus traços e entendendo o que valoriza o seu estilo. Trabalhamos com transparência e cuidado em cada etapa para entregar resultados harmônicos e duradouros.
+              Cada atendimento começa ouvindo você com atenção, analisando seus traços e entendendo
+              o que valoriza o seu estilo. Trabalhamos com transparência e cuidado em cada etapa
+              para entregar resultados harmônicos e duradouros.
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               <PillButton variant="glass" onClick={() => openBooking()}>

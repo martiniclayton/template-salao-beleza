@@ -38,13 +38,13 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
     <header
       data-solid={solid}
       className={cn(
-        "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
+        "fixed z-40 transition-[top,left,right] duration-500 ease-calm",
         floating ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
       )}
     >
       <div
         className={cn(
-          "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
+          "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-500 ease-calm",
           solid
             ? "border-border/70 bg-background/75 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md"
             : "border-transparent bg-transparent text-primary-foreground",
@@ -69,7 +69,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
                 <li key={link.href}>
                   <a
                     href={`/${link.href}`}
-                    className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
+                    className="aura-link text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden"
                   >
                     {link.label}
                   </a>
@@ -81,7 +81,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
           <div className="flex items-center justify-end gap-2">
             <PillButton
               variant="glass"
-              className="hidden h-10 px-5 sm:inline-flex"
+              className="hidden h-10 px-5 lg:inline-flex"
               onClick={() => openBooking()}
             >
               Agendar horário
@@ -124,7 +124,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
             </ul>
             <PillButton
               variant="glass"
-              className="mt-5 w-full sm:hidden"
+              className="mt-5 w-full lg:hidden"
               onClick={() => {
                 setMenuOpen(false);
                 openBooking();

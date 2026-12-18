@@ -79,9 +79,9 @@ export function Specialties() {
               {/* Scroll reveal on the <li>; this wrapper replays when the filter changes */}
               <div
                 className="animate-in fade-in-0 slide-in-from-bottom-3 h-full min-w-0 w-full max-w-full fill-mode-both duration-700 ease-calm"
-                style={{ animationDelay: `${index * 60}ms` }}
+                style={{ animationDelay: `${(index % 3) * 80}ms` }}
               >
-                <article className="group relative isolate flex aspect-[4/5] h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[20px] bg-muted">
+                <article className="aura-card group relative isolate flex aspect-[4/5] h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[20px] bg-muted">
                   <img
                     src={item.image}
                     alt={item.imageAlt}
@@ -89,7 +89,7 @@ export function Specialties() {
                     height={900}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm group-hover:scale-[1.04]"
+                    className="aura-card-img absolute inset-0 -z-20 h-full w-full max-w-full object-cover"
                   />
                   <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
                   <span className="type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full bg-card px-3 text-foreground shadow-sm">
@@ -113,7 +113,7 @@ export function Specialties() {
                       >
                         Saiba mais
                         <ArrowRight
-                          className="size-4 transition-transform duration-300 ease-calm group-hover:translate-x-1"
+                          className="aura-arrow size-4"
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />

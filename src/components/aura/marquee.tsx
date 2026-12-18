@@ -128,7 +128,7 @@ export function Marquee({
           className={
             draggable
               ? "flex w-max cursor-grab touch-pan-y will-change-transform select-none data-[dragging=true]:cursor-grabbing"
-              : "marquee-track flex w-max hover:[animation-play-state:paused] data-[paused=true]:[animation-play-state:paused]"
+              : "marquee-track flex w-max data-[paused=true]:[animation-play-state:paused]"
           }
         >
           <div className="flex shrink-0">{children(false)}</div>

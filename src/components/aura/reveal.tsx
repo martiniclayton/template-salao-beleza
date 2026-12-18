@@ -12,7 +12,7 @@ export function revealDelay(ms: number): CSSProperties {
 
 /**
  * Scroll reveal, once per element. Elements with `.reveal` (fade up) or
- * `.reveal-mask` (bottom-to-top mask) animate the first time they enter the
+ * `.reveal-mask` (fade up + scale settle) animate the first time they enter the
  * viewport; `.reveal-mask` children of a `.reveal-group` animate together when
  * the group enters. Styles live in src/styles.css. Anything already on screen
  * when the page loads stays visible, so nothing flashes, and visitors who

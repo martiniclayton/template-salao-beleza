@@ -18,8 +18,7 @@ export function BeforeAfter({
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const touchedRef = useRef(false);
-  const imageClassName =
-    "absolute inset-0 h-full w-full scale-[1.15] object-cover object-center";
+  const imageClassName = "absolute inset-0 h-full w-full scale-[1.15] object-cover object-center";
 
   // Hint that the handle is draggable: one soft sway the first time the
   // comparison is on screen, dropped as soon as the visitor uses it.
@@ -133,7 +132,7 @@ export function BeforeAfter({
           aria-valuenow={Math.round(position)}
           aria-valuetext={`${Math.round(position)}% da imagem mostra o antes`}
           onKeyDown={onKeyDown}
-          className={`absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-transform duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${dragging ? "scale-110" : "hover:scale-105"}`}
+          className={`absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-lg transition-transform duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${dragging ? "scale-110" : "[@media(hover:hover)_and_(pointer:fine)]:hover:scale-105"}`}
         >
           <ChevronsLeftRight className="size-5" strokeWidth={1.5} aria-hidden="true" />
         </div>
