@@ -121,17 +121,17 @@ function Hero() {
         <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
           <span
             className="type-eyebrow hero-rise text-primary-foreground/85"
-            style={revealDelay(150)}
+            style={revealDelay(80)}
           >
             SOBRANCELHAS · CÍLIOS · LÁBIOS · PELE
           </span>
-          <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(300)}>
+          <h1 className="type-display hero-rise text-primary-foreground" style={revealDelay(160)}>
             Realce sua beleza natural com leveza e precisão.
           </h1>
-          <BookButton className="hero-rise" style={revealDelay(450)} />
+          <BookButton className="hero-rise" style={revealDelay(240)} />
           <span
             className="hero-rise type-small text-primary-foreground/85"
-            style={revealDelay(525)}
+            style={revealDelay(320)}
           >
             {CLINIC.avaliacaoTexto}
           </span>
@@ -177,10 +177,11 @@ function Results() {
           title="Cada resultado começa com um olhar atento aos seus traços."
           className="reveal lg:col-span-5"
         >
-          Naturalidade e harmonia começam com uma análise individualizada do seu rosto, olhar e expressão. Arraste a alça central para comparar o antes e o depois.
+          Naturalidade e harmonia começam com uma análise individualizada do seu rosto, olhar e
+          expressão. Arraste a alça central para comparar o antes e o depois.
         </SectionHeading>
 
-        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(120)}>
+        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(80)}>
           <BeforeAfter
             beforeSrc="/media/resultado-antes-novo.jpeg"
             afterSrc="/media/resultado-depois-novo.jpeg"
@@ -188,7 +189,8 @@ function Results() {
             afterAlt="Depois do realce de sobrancelhas e cílios"
           />
           <p className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
-            Comparação ilustrativa de realce de sobrancelhas e cílios. Cada atendimento é adaptado ao seu rosto e os resultados variam de pessoa para pessoa.
+            Comparação ilustrativa de realce de sobrancelhas e cílios. Cada atendimento é adaptado
+            ao seu rosto e os resultados variam de pessoa para pessoa.
           </p>
         </div>
       </div>
@@ -209,7 +211,8 @@ function Gallery() {
           title="Resultados reais"
           className="reveal mb-10 md:mb-14"
         >
-          Registros de atendimentos realizados no studio, sempre priorizando naturalidade e harmonia com cada rosto. Arraste para o lado para ver mais.
+          Registros de atendimentos realizados no studio, sempre priorizando naturalidade e harmonia
+          com cada rosto. Arraste para o lado para ver mais.
         </SectionHeading>
       </div>
       <div className="reveal-group">
@@ -224,7 +227,7 @@ function Gallery() {
               <figure
                 key={`${photo.src}-${index}`}
                 className="reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
-                style={revealDelay(Math.min(index, 4) * 90)}
+                style={revealDelay(Math.min(index, 4) * 80)}
               >
                 <img
                   src={photo.src}
@@ -264,7 +267,7 @@ function HowItWorks() {
             <li
               key={step.title}
               className="reveal flex flex-col gap-3 border-t border-border py-7 md:py-8"
-              style={revealDelay(index * 140)}
+              style={revealDelay(index * 80)}
             >
               <span className="type-eyebrow text-muted-foreground">
                 {String(index + 1).padStart(2, "0")}
@@ -315,7 +318,7 @@ function Faq() {
           collapsible
           defaultValue={FAQS[0].question}
           className="reveal border-t border-border lg:col-span-7"
-          style={revealDelay(120)}
+          style={revealDelay(80)}
         >
           {FAQS.map((item) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
