@@ -272,7 +272,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(24px);
   }
 }
 
@@ -298,6 +298,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .reveal[data-reveal="hidden"] {
     opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-auto[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(24px);
   }
 
   .reveal-mask[data-reveal="hidden"],
@@ -305,20 +311,24 @@
     opacity: 0;
   }
 
+  .reveal-auto[data-reveal="in"] {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
   .reveal[data-reveal="in"] {
-    animation: reveal-up 0.9s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 
   .reveal-mask[data-reveal="in"],
   .reveal-group[data-reveal="in"] .reveal-mask {
-    animation: reveal-mask 1.1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-mask 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
 
 /* Hero entrance: staggered fade up, delay through --reveal-delay */
 @utility hero-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: reveal-up 1s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
 
