@@ -31,7 +31,7 @@
 
 @theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -111,11 +111,8 @@
   --sidebar-ring: oklch(0.22 0.003 197);
 
   /* Photo overlays: keep text legible over imagery */
-  --scrim-hero: radial-gradient(
-      ellipse 70% 60% at 50% 52%,
-      oklch(0 0 0 / 0.56) 0%,
-      oklch(0 0 0 / 0.36) 100%
-    ),
+  --scrim-hero:
+    radial-gradient(ellipse 70% 60% at 50% 52%, oklch(0 0 0 / 0.56) 0%, oklch(0 0 0 / 0.36) 100%),
     linear-gradient(to bottom, oklch(0 0 0 / 0.4) 0%, oklch(0 0 0 / 0) 28%);
   --scrim-soft: linear-gradient(to top, oklch(0 0 0 / 0.62), oklch(0 0 0 / 0.34));
   /* For bright, near-white photos under white text */
@@ -129,7 +126,7 @@
   );
   /* Review stars */
   --rating: oklch(0.79 0.16 82);
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
@@ -263,10 +260,14 @@
 }
 
 /*
- * Motion: calm, editorial. One easing (--ease-calm), 0.6s to 1.1s, transform /
- * opacity / clip-path only, everything off under prefers-reduced-motion.
- * Keyframes leave `to` out where possible so the element's own hover styles
- * keep working once the animation has ended.
+ * Motion (premium Aura): one easing, cubic-bezier(0.16, 1, 0.3, 1) via
+ * --ease-calm, animating transform / opacity only (plus the named exceptions:
+ * header background/border/shadow/side expansion, button/card shadow and the
+ * FAQ height). Reveal stagger is 80ms steps via revealDelay(index * 80).
+ * Hover motion only exists on (hover: hover) and (pointer: fine), so touch
+ * never gets a stuck hover or dimmed siblings, and everything is off under
+ * prefers-reduced-motion. Keyframes leave `to` out where possible so the
+ * element's own hover styles keep working once the animation has ended.
  */
 @keyframes reveal-up {
   from {
@@ -275,13 +276,11 @@
   }
 }
 
+/* Photo reveal: fade + rise + settle from a slight scale (transform/opacity) */
 @keyframes reveal-mask {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(18px);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
   }
 }
 
@@ -303,7 +302,7 @@
 
   .reveal-mask[data-reveal="hidden"],
   .reveal-group[data-reveal="hidden"] .reveal-mask {
-    clip-path: inset(100% 0 0 0);
+    opacity: 0;
   }
 
   .reveal[data-reveal="in"] {
@@ -319,14 +318,14 @@
 /* Hero entrance: staggered fade up, delay through --reveal-delay */
 @utility hero-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: reveal-up 1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-up 1s var(--ease-calm) var(--reveal-delay, 0ms) backwards;
   }
 }
 
 /* Hero background settles from a slight zoom */
 @utility hero-zoom {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-zoom 2.5s var(--ease-calm) both;
+    animation: hero-zoom 2.5s var(--ease-calm) backwards;
   }
 }
 
@@ -341,5 +340,95 @@
   @media (prefers-reduced-motion: no-preference) {
     animation: marquee 40s linear infinite;
     will-change: transform;
+  }
+}
+
+/*
+ * Reusable Aura interaction motion. Apply .aura-btn (pill buttons), .aura-card
+ * (lift + shadow, inner .aura-card-img zooms to 1.04, .aura-arrow slides),
+ * .aura-zoom (image zoom only, for cards inside scrollers where a lift would
+ * clip) and .aura-link (animated underline). Hover rules are gated to real
+ * hover pointers; press feedback works for touch too.
+ */
+.aura-card {
+  transition:
+    transform 0.5s var(--ease-calm),
+    box-shadow 0.5s var(--ease-calm);
+}
+
+.aura-card-img {
+  transition: transform 0.8s var(--ease-calm);
+}
+
+.aura-arrow {
+  transition: transform 0.35s var(--ease-calm);
+}
+
+.aura-link {
+  position: relative;
+}
+
+.aura-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-calm);
+}
+
+.aura-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aura-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -14px oklch(0 0 0 / 0.35);
+  }
+
+  .aura-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 44px -22px oklch(0 0 0 / 0.32);
+  }
+
+  .aura-card:hover .aura-card-img,
+  .aura-zoom:hover .aura-card-img {
+    transform: scale(1.04);
+  }
+
+  .aura-btn:hover .aura-arrow,
+  .aura-card:hover .aura-arrow {
+    transform: translateX(3px);
+  }
+
+  .aura-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Marquee pauses on hover only where hover is real (never stuck on touch) */
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Reduced motion: no animation or transition anywhere (FAQ, menu, dialog,
+   filter replay included); content is simply present. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
